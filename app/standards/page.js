@@ -8,6 +8,8 @@ import {
   METHODOLOGY_STAGES,
   STANDARDS_FAQS,
 } from "../lib/standards-data";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 
 export default function StandardsAndMethodologiesPage() {
   const [copiedMail, setCopiedMail] = useState(false);
@@ -52,38 +54,7 @@ export default function StandardsAndMethodologiesPage() {
 
   return (
     <div className="standards-page-shell">
-      {/* Sticky Framer Navbar */}
-      <header className="site-header">
-        <Link className="brand" href="/" aria-label="Aegis Wing home">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing Logo" />
-          <span className="brand-name">AEGIS WING</span>
-        </Link>
-
-        <nav className="main-nav" aria-label="Main navigation">
-          <Link href="/">Platform</Link>
-          <Link href="/#services">Services</Link>
-          <Link href="/standards" style={{ color: "#ffffff", fontWeight: 600 }}>
-            Standards & Methodologies
-          </Link>
-          <Link href="/#reports">CISA KEV</Link>
-          <Link href="/request-assessment">Scope Project</Link>
-        </nav>
-
-        <div className="header-actions">
-          <button
-            type="button"
-            className="header-mail-link"
-            onClick={copyEmail}
-            title="Click to copy email address"
-          >
-            <span>✉</span>
-            <span>{copiedMail ? "Copied!" : "contact@aegiswing.com"}</span>
-          </button>
-          <Link className="header-cta" href="/request-assessment">
-            Request Scope →
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* =====================================================================
           SECTION 1: HERO
@@ -778,27 +749,7 @@ export default function StandardsAndMethodologiesPage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          SITE FOOTER
-          ===================================================================== */}
-      <footer className="site-footer">
-        <div className="brand">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing Logo" />
-          <span className="brand-name">AEGIS WING</span>
-        </div>
-        <span>High-Performance Engineering & Offensive Security · Chennai, India</span>
-        <div style={{ display: "flex", gap: "20px", alignItems: "center", flexWrap: "wrap" }}>
-          <a
-            href="mailto:contact@aegiswing.com"
-            style={{ color: "#fff", fontWeight: 600, textDecoration: "underline" }}
-          >
-            contact@aegiswing.com
-          </a>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/standards">Standards</Link>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

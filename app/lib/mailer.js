@@ -44,6 +44,48 @@ function formatServiceName(serviceCode) {
   return map[serviceCode] || serviceCode || "General Scoping Inquiry";
 }
 
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatAssetBreakdown(breakdown) {
+  if (!breakdown || typeof breakdown !== "object") return "";
+  return Object.entries(breakdown)
+    .filter(([, val]) => val !== null && val !== undefined && String(val).trim() !== "")
+    .map(([key, val]) => `${key.replace(/_/g, " ")}: ${val}`)
+    .join(" | ");
+}
+
+function formatScheduling(scheduling, preferredWindow) {
+  const parts = [];
+  if (scheduling && typeof scheduling === "object") {
+    if (scheduling.date) parts.push(`Date: ${scheduling.date}`);
+    if (scheduling.time_slot) parts.push(`Slot: ${scheduling.time_slot}`);
+    if (scheduling.timezone) parts.push(`TZ: ${scheduling.timezone}`);
+  }
+  if (preferredWindow) parts.push(preferredWindow);
+  return parts.join(" · ");
+}
+
+function formatNdaWorkflow(ndaRequired, ndaWorkflow) {
+  const parts = [];
+  if (ndaRequired) parts.push(String(ndaRequired));
+  if (ndaWorkflow && typeof ndaWorkflow === "object") {
+    if (ndaWorkflow.type === "upload" && ndaWorkflow.file_name) {
+      parts.push(`Uploaded file: ${ndaWorkflow.file_name}`);
+    } else if (ndaWorkflow.type === "request_mutual") {
+      parts.push("Requested Aegis Wing Mutual NDA");
+    }
+  }
+  return parts.join(" - ");
+}
+
 /**
  * Generates an executive dark-mode HTML email template for contact@aegiswing.com
  */
@@ -52,13 +94,19 @@ function buildExecutiveEmailHtml(inquiry) {
   const assessment = inquiry.assessment || {};
   const serviceName = formatServiceName(assessment.service);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const assetBreakdownStr = formatAssetBreakdown(assessment.asset_breakdown);
+  const schedulingStr = formatScheduling(inquiry.scheduling, inquiry.preferred_meeting_window);
+  const ndaSummary = formatNdaWorkflow(inquiry.nda_required, inquiry.nda_workflow);
+  const selectedObjectives = Array.isArray(assessment.objectives_selected)
+    ? assessment.objectives_selected.filter(Boolean)
+    : [];
 
   return `
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
-  <title>New Inquiry: ${inquiry.reference}</title>
+  <title>New Inquiry: ${escapeHtml(inquiry.reference)}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0c0c0c; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #ededed;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #0c0c0c; padding: 30px 15px;">
@@ -76,10 +124,10 @@ function buildExecutiveEmailHtml(inquiry) {
                       NEW SCOPING INQUIRY
                     </span>
                     <h1 style="margin: 10px 0 4px; font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">
-                      ${contact.company_name || "New Client"}
+                      ${escapeHtml(contact.company_name || "New Client")}
                     </h1>
                     <div style="font-size: 13px; color: #a1a1aa; font-family: 'Courier New', monospace;">
-                      Reference ID: <strong style="color: #00e599;">${inquiry.reference}</strong> · ${new Date(inquiry.created_at).toLocaleString("en-US", { timeZone: "Asia/Kolkata" })} IST
+                      Reference ID: <strong style="color: #00e599;">${escapeHtml(inquiry.reference)}</strong> · ${escapeHtml(new Date(inquiry.created_at).toLocaleString("en-US", { timeZone: "Asia/Kolkata" }))} IST
                     </div>
                   </td>
                 </tr>
@@ -99,29 +147,29 @@ function buildExecutiveEmailHtml(inquiry) {
                 <table role="presentation" width="100%" style="border-collapse: collapse; background-color: #1a1a1a; border-radius: 8px; border: 1px solid #282828;">
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px; width: 35%;">Full Name</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #fff; font-size: 13px; font-weight: 600;">${contact.full_name || "Not provided"}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #fff; font-size: 13px; font-weight: 600;">${escapeHtml(contact.full_name || "Not provided")}</td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Business Email</td>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #70b4ff; font-size: 13px;">
-                      <a href="mailto:${contact.business_email}" style="color: #70b4ff; text-decoration: underline;">${contact.business_email}</a>
+                      <a href="mailto:${encodeURIComponent(contact.business_email || "")}" style="color: #70b4ff; text-decoration: underline;">${escapeHtml(contact.business_email || "Not provided")}</a>
                     </td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Company Name</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #fff; font-size: 13px; font-weight: 600;">${contact.company_name || "Not provided"}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #fff; font-size: 13px; font-weight: 600;">${escapeHtml(contact.company_name || "Not provided")}</td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Job Title</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${contact.job_title || "Technical / Scoping Lead"}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(contact.job_title || "Technical / Scoping Lead")}</td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Phone Number</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${contact.phone || "Not provided"}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(contact.phone || "Not provided")}</td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; color: #888; font-size: 12px;">Country / Region</td>
-                    <td style="padding: 10px 14px; color: #ededed; font-size: 13px;">${contact.country || "IN"}</td>
+                    <td style="padding: 10px 14px; color: #ededed; font-size: 13px;">${escapeHtml(contact.country || "IN")}</td>
                   </tr>
                 </table>
               </div>
@@ -134,51 +182,97 @@ function buildExecutiveEmailHtml(inquiry) {
                 <table role="presentation" width="100%" style="border-collapse: collapse; background-color: #1a1a1a; border-radius: 8px; border: 1px solid #282828;">
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px; width: 35%;">Requested Service</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #fff; font-size: 13px; font-weight: 700;">${serviceName}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #fff; font-size: 13px; font-weight: 700;">${escapeHtml(serviceName)}</td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Target Environment</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px; text-transform: capitalize;">${assessment.environment || "Production"}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px; text-transform: capitalize;">${escapeHtml(assessment.environment || "Production")}</td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Testing Access Model</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px; text-transform: capitalize;">${assessment.access_model || "Grey-box"}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px; text-transform: capitalize;">${escapeHtml(assessment.access_model || "Grey-box")}</td>
                   </tr>
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Expected Timeline</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${assessment.timeline || "Within 2-4 weeks"}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(assessment.timeline || "Within 2-4 weeks")}</td>
                   </tr>
+                  ${assessment.asset_count ? `
+                  <tr>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Asset / Scope Count</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(assessment.asset_count)}</td>
+                  </tr>
+                  ` : ""}
+                  ${assetBreakdownStr ? `
+                  <tr>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Asset Breakdown</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 12px;">${escapeHtml(assetBreakdownStr)}</td>
+                  </tr>
+                  ` : ""}
+                  ${assessment.authentication ? `
+                  <tr>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Authentication Scope</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(assessment.authentication)}</td>
+                  </tr>
+                  ` : ""}
                   ${assessment.tech_stack?.length ? `
                   <tr>
                     <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Technology Stack</td>
-                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 12px;">${assessment.tech_stack.join(", ")}</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 12px;">${escapeHtml(assessment.tech_stack.join(", "))}</td>
                   </tr>
                   ` : ""}
-                  ${inquiry.nda_required ? `
+                  ${assessment.technology ? `
+                  <tr>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Additional Tech Notes</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 12px;">${escapeHtml(assessment.technology)}</td>
+                  </tr>
+                  ` : ""}
+                  ${assessment.preferred_contact_method ? `
+                  <tr>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Preferred Contact</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(assessment.preferred_contact_method)}</td>
+                  </tr>
+                  ` : ""}
+                  ${schedulingStr ? `
+                  <tr>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Meeting Window</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(schedulingStr)}</td>
+                  </tr>
+                  ` : ""}
+                  ${inquiry.procurement_requirements ? `
+                  <tr>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #888; font-size: 12px;">Procurement Notes</td>
+                    <td style="padding: 10px 14px; border-bottom: 1px solid #262626; color: #ededed; font-size: 13px;">${escapeHtml(inquiry.procurement_requirements)}</td>
+                  </tr>
+                  ` : ""}
+                  ${ndaSummary ? `
                   <tr>
                     <td style="padding: 10px 14px; color: #888; font-size: 12px;">NDA Requirement</td>
-                    <td style="padding: 10px 14px; color: #ededed; font-size: 13px;">${inquiry.nda_required}</td>
+                    <td style="padding: 10px 14px; color: #ededed; font-size: 13px;">${escapeHtml(ndaSummary)}</td>
                   </tr>
                   ` : ""}
                 </table>
               </div>
 
               <!-- Section 3: Objectives & Notes -->
-              ${assessment.objectives ? `
+              ${(selectedObjectives.length || assessment.objectives || inquiry.additional_context) ? `
               <div style="margin-bottom: 24px;">
                 <div style="font-size: 11px; font-weight: 700; color: #00e599; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; font-family: monospace;">
-                  03. SCOPING OBJECTIVES & DETAILS
+                  03. SCOPING OBJECTIVES &amp; DETAILS
                 </div>
-                <div style="background-color: #1a1a1a; border: 1px solid #282828; border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.6; color: #d4d4d8; white-space: pre-wrap;">${assessment.objectives}</div>
+                <div style="background-color: #1a1a1a; border: 1px solid #282828; border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.6; color: #d4d4d8;">
+                  ${selectedObjectives.length ? `<div style="margin-bottom: 10px;"><strong style="color: #fff;">Selected Objectives:</strong> ${escapeHtml(selectedObjectives.join(" · "))}</div>` : ""}
+                  ${assessment.objectives ? `<div style="white-space: pre-wrap;">${escapeHtml(assessment.objectives)}</div>` : ""}
+                  ${inquiry.additional_context ? `<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #2a2a2a; white-space: pre-wrap;"><strong style="color: #fff;">Additional Context:</strong>\n${escapeHtml(inquiry.additional_context)}</div>` : ""}
+                </div>
               </div>
               ` : ""}
 
               <!-- Section 4: Fast Action Links -->
               <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #262626;">
-                <a href="${siteUrl}/admin" style="display: inline-block; background-color: #ffffff; color: #000000; font-weight: 700; font-size: 13px; text-decoration: none; padding: 12px 24px; border-radius: 8px; margin-right: 12px;">
+                <a href="${escapeHtml(siteUrl)}/admin" style="display: inline-block; background-color: #ffffff; color: #000000; font-weight: 700; font-size: 13px; text-decoration: none; padding: 12px 24px; border-radius: 8px; margin-right: 12px;">
                   Open in Ops Console →
                 </a>
-                <a href="mailto:${contact.business_email}?subject=${encodeURIComponent("Re: Security Scoping Inquiry [" + inquiry.reference + "] - Aegis Wing")}" style="display: inline-block; background-color: #222222; color: #ffffff; font-weight: 600; font-size: 13px; text-decoration: none; padding: 12px 20px; border-radius: 8px; border: 1px solid #333333;">
+                <a href="mailto:${encodeURIComponent(contact.business_email || "")}?subject=${encodeURIComponent("Re: Security Scoping Inquiry [" + inquiry.reference + "] - Aegis Wing")}" style="display: inline-block; background-color: #222222; color: #ffffff; font-weight: 600; font-size: 13px; text-decoration: none; padding: 12px 20px; border-radius: 8px; border: 1px solid #333333;">
                   Reply to Client Directly ✉
                 </a>
               </div>
@@ -210,6 +304,12 @@ function buildExecutiveEmailText(inquiry) {
   const contact = inquiry.contact || {};
   const assessment = inquiry.assessment || {};
   const serviceName = formatServiceName(assessment.service);
+  const assetBreakdownStr = formatAssetBreakdown(assessment.asset_breakdown);
+  const schedulingStr = formatScheduling(inquiry.scheduling, inquiry.preferred_meeting_window);
+  const ndaSummary = formatNdaWorkflow(inquiry.nda_required, inquiry.nda_workflow);
+  const selectedObjectives = Array.isArray(assessment.objectives_selected)
+    ? assessment.objectives_selected.filter(Boolean)
+    : [];
 
   return `
 ========================================================
@@ -234,12 +334,19 @@ Service:         ${serviceName}
 Target Env:      ${assessment.environment || "Production"}
 Access Model:    ${assessment.access_model || "Grey-box"}
 Timeline:        ${assessment.timeline || "Within 2-4 weeks"}
+Asset Count:     ${assessment.asset_count || "N/A"}
+Asset Breakdown: ${assetBreakdownStr || "N/A"}
+Authentication:  ${assessment.authentication || "N/A"}
 Tech Stack:      ${assessment.tech_stack?.join(", ") || "N/A"}
-NDA Required:    ${inquiry.nda_required || "N/A"}
+Tech Notes:      ${assessment.technology || "N/A"}
+Contact Method:  ${assessment.preferred_contact_method || "N/A"}
+Meeting Window:  ${schedulingStr || "N/A"}
+Procurement:     ${inquiry.procurement_requirements || "N/A"}
+NDA Required:    ${ndaSummary || "N/A"}
 
 3. OBJECTIVES & SCOPE DETAILS:
 --------------------------------------------------------
-${assessment.objectives || "No additional scope details provided."}
+${selectedObjectives.length ? `Selected: ${selectedObjectives.join(" | ")}\n\n` : ""}${assessment.objectives || "No additional scope details provided."}${inquiry.additional_context ? `\n\nAdditional Context:\n${inquiry.additional_context}` : ""}
 
 ========================================================
 To reply directly to the client, reply to this email.
@@ -311,6 +418,9 @@ export async function dispatchInquiryEmail(inquiry) {
       host,
       port,
       secure,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
       auth: {
         user,
         pass,

@@ -78,8 +78,39 @@ export async function POST(request) {
       );
     }
 
+    // 5b. Optional Cloudflare Turnstile verification (active only when TURNSTILE_SECRET_KEY is set)
+    if (process.env.TURNSTILE_SECRET_KEY) {
+      const token = body.turnstile_token;
+      if (!token) {
+        return NextResponse.json(
+          { success: false, message: "Security verification failed. Please reload and try again." },
+          { status: 403 }
+        );
+      }
+      try {
+        const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            secret: process.env.TURNSTILE_SECRET_KEY,
+            response: token,
+            remoteip: ip,
+          }),
+        });
+        const verifyData = await verifyRes.json();
+        if (!verifyData.success) {
+          return NextResponse.json(
+            { success: false, message: "Bot verification rejected. Please try again." },
+            { status: 403 }
+          );
+        }
+      } catch (err) {
+        console.warn("[TURNSTILE VERIFY WARNING]:", err.message);
+      }
+    }
+
     // 6. Duplicate Submission Protection
-    if (checkDuplicate(body.contact)) {
+    if (checkDuplicate(body.contact, body.assessment)) {
       return NextResponse.json(
         {
           success: true,
@@ -135,19 +166,19 @@ export async function POST(request) {
       status: "NEW",
     };
 
-    // 8. Persist Submission
-    await saveInquiry(inquiryRecord);
-
-    // 9. Internal Notification (Console Logging)
+    // 8. Internal Notification (Console Logging)
     logInternalNotification(inquiryRecord);
 
-    // 10. Dispatch real-time executive notification to contact@aegiswing.com (Titan Mail)
+    // 9. Dispatch real-time executive notification to contact@aegiswing.com (Titan Mail)
     const emailResult = await dispatchInquiryEmail(inquiryRecord);
     inquiryRecord.email_delivery = emailResult;
 
-    // 11. Forward to CRM asynchronously
+    // 10. Forward to CRM asynchronously
     const crmResult = await dispatchToCRM(inquiryRecord);
     inquiryRecord.crm_sync = crmResult;
+
+    // 11. Persist Submission (including email_delivery and crm_sync statuses)
+    await saveInquiry(inquiryRecord);
 
     // 12. Durable acceptance response
     return NextResponse.json(
@@ -155,6 +186,7 @@ export async function POST(request) {
         success: true,
         reference,
         message: "Your inquiry has been received.",
+        email_delivered: Boolean(emailResult?.delivered),
       },
       { status: 201 }
     );

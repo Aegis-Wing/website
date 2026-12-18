@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { getAllInquiries, computePipelineAnalytics } from "../../../../lib/inquiry-store";
 import { getAuditLogs } from "../../../../lib/audit";
+import { requireAdminAuth } from "../../../../lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request) {
+  const auth = requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const statusFilter = searchParams.get("status");

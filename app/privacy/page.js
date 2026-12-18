@@ -1,32 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="page-shell">
-      {/* Sticky Framer Navbar */}
-      <header className="sticky-nav">
-        <Link className="brand-wrap" href="/" aria-label="Aegis Wing home">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing Logo" />
-          <span className="brand-name">AEGIS WING</span>
-        </Link>
-        <nav className="nav-links" aria-label="Navigation">
-          <Link href="/">Platform</Link>
-          <Link href="/#services">Services</Link>
-          <Link href="/standards">Standards</Link>
-          <Link href="/#canvas">Interactive Canvas</Link>
-          <Link href="/request-assessment">Start Project / Audit</Link>
-        </nav>
-        <div className="nav-actions">
-          <a className="nav-direct-mail" href="mailto:contact@aegiswing.com">
-            <span>✉</span> contact@aegiswing.com
-          </a>
-          <Link className="pill-primary-btn" href="/request-assessment">
-            Request Scope <span>→</span>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section style={{ maxWidth: "860px", margin: "140px auto 80px", padding: "0 24px" }}>
         <div className="prompt-badge" style={{ marginBottom: "16px" }}>LEGAL & GOVERNANCE</div>
@@ -84,20 +65,7 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="brand-wrap">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing Logo" />
-          <span className="brand-name">AEGIS WING</span>
-        </div>
-        <div>Offensive Security & Full-Stack Engineering · Chennai, India</div>
-        <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-          <a href="mailto:contact@aegiswing.com" style={{ color: "#fff", fontWeight: 600, textDecoration: "underline" }}>
-            contact@aegiswing.com
-          </a>
-          <Link href="/standards" style={{ color: "#888" }}>Standards</Link>
-          <Link href="/" style={{ color: "#888" }}>Back to Home ↑</Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { getInquiryByReference, updateInquiry, ALLOWED_STATUSES } from "../../../../../lib/inquiry-store";
 import { getAuditLogs } from "../../../../../lib/audit";
+import { requireAdminAuth } from "../../../../../lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(_request, context) {
+export async function GET(request, context) {
+  const auth = requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { reference } = await context.params;
     const inquiry = getInquiryByReference(reference);
@@ -27,10 +31,13 @@ export async function GET(_request, context) {
 }
 
 export async function PATCH(request, context) {
+  const auth = requireAdminAuth(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { reference } = await context.params;
     const body = await request.json();
-    const { status, assignee, internal_notes, actor = "admin" } = body;
+    const { status, assignee, internal_notes } = body;
 
     const existing = getInquiryByReference(reference);
     if (!existing) {
@@ -47,7 +54,7 @@ export async function PATCH(request, context) {
     const updated = await updateInquiry(
       reference,
       { status, assignee, internal_notes },
-      actor
+      auth.session.actor || "admin"
     );
 
     return NextResponse.json({

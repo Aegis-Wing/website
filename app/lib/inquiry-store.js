@@ -3,7 +3,20 @@ import path from "path";
 import crypto from "crypto";
 import { recordAuditEvent } from "./audit";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = (() => {
+  const localDir = path.join(process.cwd(), "data");
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, { recursive: true });
+    }
+    const probe = path.join(localDir, ".write-test");
+    fs.writeFileSync(probe, "1", "utf8");
+    fs.unlinkSync(probe);
+    return localDir;
+  } catch {
+    return path.join("/tmp", "aegis-data");
+  }
+})();
 const INQUIRIES_FILE = path.join(DATA_DIR, "inquiries.json");
 
 // In-memory sliding window rate-limiter: ip -> array of timestamps
@@ -51,10 +64,15 @@ export function checkRateLimit(ip) {
   return true;
 }
 
-export function checkDuplicate(contact) {
+export function checkDuplicate(contact, assessment = {}) {
   const now = Date.now();
-  const dedupWindowMs = 10 * 60 * 1000; // 10 minutes
-  const key = `${contact.business_email?.toLowerCase() || ""}|${contact.company_name?.toLowerCase() || ""}`;
+  const dedupWindowMs = 60 * 1000; // 60 seconds to prevent accidental double-submits
+  const key = [
+    contact.business_email?.toLowerCase() || "",
+    contact.company_name?.toLowerCase() || "",
+    assessment.service || "",
+    (assessment.objectives || "").trim().toLowerCase().slice(0, 120),
+  ].join("|");
   const hash = crypto.createHash("sha256").update(key).digest("hex");
 
   const lastSeen = duplicateMap.get(hash);
@@ -153,6 +171,29 @@ export async function updateInquiry(reference, updates, actor = "admin", ip = "i
   });
 
   return current;
+}
+
+export async function updateInquiryEmailDelivery(reference, emailDelivery, actor = "admin") {
+  ensureDataFile();
+  const records = getAllInquiries();
+  const index = records.findIndex((r) => r.reference === reference);
+  if (index === -1) return null;
+
+  records[index].email_delivery = emailDelivery;
+  records[index].updated_at = new Date().toISOString();
+
+  const tmpFile = `${INQUIRIES_FILE}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(records, null, 2), "utf8");
+  fs.renameSync(tmpFile, INQUIRIES_FILE);
+
+  recordAuditEvent({
+    event_type: "EMAIL_RETRY_ATTEMPTED",
+    reference,
+    actor,
+    details: { mode: emailDelivery?.mode, delivered: Boolean(emailDelivery?.delivered) },
+  });
+
+  return records[index];
 }
 
 export function computePipelineAnalytics() {

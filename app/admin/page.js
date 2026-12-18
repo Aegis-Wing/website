@@ -18,6 +18,8 @@ export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState("inquiries"); // 'inquiries' | 'audit'
   const [noteInput, setNoteInput] = useState("");
   const [updating, setUpdating] = useState(false);
+  const [retryingEmail, setRetryingEmail] = useState(false);
+  const [retryFeedback, setRetryFeedback] = useState("");
 
   // Fetch inquiries when authenticated
   const loadDashboardData = async () => {
@@ -72,6 +74,33 @@ export default function AdminDashboardPage() {
     sessionStorage.removeItem("aegis_admin_auth");
     setAuthenticated(false);
     setPasscode("");
+  };
+
+  const handleRetryEmail = async () => {
+    if (!selectedInquiry) return;
+    setRetryingEmail(true);
+    setRetryFeedback("");
+    try {
+      const res = await fetch(`/api/v1/admin/inquiries/${selectedInquiry.reference}/retry-email`, {
+        method: "POST",
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        if (json.inquiry) setSelectedInquiry(json.inquiry);
+        setRetryFeedback(
+          json.email_delivery?.delivered
+            ? "Email delivered to contact@aegiswing.com"
+            : `Email status: ${json.email_delivery?.mode || "PENDING"}`
+        );
+        fetchInquiries();
+      } else {
+        setRetryFeedback(json.message || "Retry failed.");
+      }
+    } catch {
+      setRetryFeedback("Network error retrying email.");
+    } finally {
+      setRetryingEmail(false);
+    }
   };
 
   const handleUpdateStatus = async (newStatus) => {
@@ -167,9 +196,9 @@ export default function AdminDashboardPage() {
     return (
       <main className="page-shell" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
         <div style={{ maxWidth: "420px", width: "100%", background: "#111111", border: "1px solid rgba(255, 255, 255, 0.12)", padding: "36px 32px", borderRadius: "16px", boxShadow: "0 20px 50px rgba(0,0,0,0.6)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-            <img src="/aegis-logo.png" alt="Aegis Logo" style={{ width: "32px", height: "32px" }} />
-            <span style={{ font: "700 18px var(--heading)", letterSpacing: "0.04em", color: "#fff" }}>AEGIS SECURITY OPERATIONS</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "22px" }}>
+            <img src="/aegis-logo.png" alt="Aegis Wing" style={{ height: "24px", width: "auto", display: "block" }} />
+            <span className="brand-sub-tag">SECURITY OPS</span>
           </div>
           <h1 style={{ font: "700 22px var(--heading)", margin: "0 0 8px", color: "#ffffff" }}>Admin Intelligence Console</h1>
           <p style={{ color: "var(--muted)", fontSize: "13px", lineHeight: "1.5", margin: "0 0 24px" }}>
@@ -192,7 +221,7 @@ export default function AdminDashboardPage() {
                 required
               />
               <span style={{ font: "10px var(--mono)", color: "var(--muted)", marginTop: "4px", display: "block" }}>
-                Default: <code>aegis-intel-2026</code>
+                Authorized access key required.
               </span>
             </div>
 
@@ -218,10 +247,10 @@ export default function AdminDashboardPage() {
       {/* Admin Header */}
       <header className="site-header" style={{ padding: "0 4vw" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <img src="/aegis-logo.png" alt="Aegis Logo" className="brand-mark" />
-          <div>
-            <span className="brand-name" style={{ fontSize: "20px" }}>AEGIS OPS CENTER</span>
-            <span style={{ display: "block", font: "9px var(--mono)", color: "var(--red)", letterSpacing: "0.1em" }}>RESTRICTED · OPERATIONS CONSOLE</span>
+          <img src="/aegis-logo.png" alt="Aegis Wing" className="brand-mark" />
+          <div style={{ paddingLeft: "14px", borderLeft: "1px solid rgba(255, 255, 255, 0.16)" }}>
+            <span className="brand-name" style={{ fontSize: "14px", letterSpacing: "0.06em" }}>OPS CENTER</span>
+            <span style={{ display: "block", font: "9px var(--mono)", color: "var(--red)", letterSpacing: "0.1em", marginTop: "2px" }}>RESTRICTED · OPERATIONS CONSOLE</span>
           </div>
         </div>
 
@@ -476,16 +505,47 @@ export default function AdminDashboardPage() {
                     </p>
                   </div>
 
-                  <div style={{ display: "flex", gap: "10px" }}>
+                  <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+                    <span
+                      style={{
+                        padding: "5px 10px",
+                        borderRadius: "999px",
+                        font: "700 10px/1 var(--mono)",
+                        letterSpacing: "0.06em",
+                        background: selectedInquiry.email_delivery?.delivered
+                          ? "rgba(184, 255, 0, 0.16)"
+                          : "rgba(255, 59, 92, 0.16)",
+                        color: selectedInquiry.email_delivery?.delivered ? "#b8ff00" : "#ff8599",
+                        border: selectedInquiry.email_delivery?.delivered
+                          ? "1px solid rgba(184, 255, 0, 0.4)"
+                          : "1px solid rgba(255, 59, 92, 0.4)",
+                      }}
+                    >
+                      MAIL: {selectedInquiry.email_delivery?.mode || "UNSENT"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleRetryEmail}
+                      disabled={retryingEmail}
+                      className="btn-3d-cobalt"
+                      style={{ padding: "8px 14px", fontSize: "12px" }}
+                    >
+                      {retryingEmail ? "Sending…" : "Retry Email ✉"}
+                    </button>
                     <a
                       href={`/api/v1/admin/roe?reference=${selectedInquiry.reference}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pill-primary-btn"
+                      className="btn-3d-lime"
                       style={{ padding: "8px 16px", fontSize: "12px" }}
                     >
-                      Generate RoE Dossier 📄
+                      Generate RoE Dossier
                     </a>
+                    {retryFeedback && (
+                      <span style={{ fontSize: "11px", color: "#b8ff00", fontFamily: "var(--mono)" }}>
+                        {retryFeedback}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => setSelectedInquiry(null)}

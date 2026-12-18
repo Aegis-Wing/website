@@ -4,6 +4,9 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import SearchableCountrySelect from "../components/SearchableCountrySelect";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
+import TurnstileWidget from "../components/TurnstileWidget";
 import {
   SERVICE_OPTIONS,
   ENVIRONMENT_OPTIONS,
@@ -26,6 +29,8 @@ function RequestAssessmentForm() {
   const searchParams = useSearchParams();
   const initialService = searchParams.get("service") || "web_vapt";
   const initialPrompt = searchParams.get("prompt") || "";
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const schedulingUrl = process.env.NEXT_PUBLIC_SCHEDULING_URL || "";
 
   const [formData, setFormData] = useState({
     contact: {
@@ -241,7 +246,10 @@ function RequestAssessmentForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          turnstile_token: turnstileToken || undefined,
+        }),
       });
 
       const data = await response.json();
@@ -281,30 +289,7 @@ function RequestAssessmentForm() {
 
   return (
     <main className="page-shell">
-      {/* Site Header */}
-      <header className="site-header">
-        <Link className="brand" href="/" aria-label="Aegis Wing home">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing Logo" />
-          <span className="brand-name">AEGIS WING</span>
-        </Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          <Link href="/">Platform</Link>
-          <Link href="/#services">Services</Link>
-          <Link href="/standards">Standards</Link>
-          <Link href="/#canvas">Interactive Canvas</Link>
-          <Link href="/request-assessment" style={{ color: "#ffffff", fontWeight: 600 }}>
-            Scope Engagement
-          </Link>
-        </nav>
-        <div className="header-actions">
-          <a className="header-mail-link" href="mailto:contact@aegiswing.com">
-            <span>✉</span> contact@aegiswing.com
-          </a>
-          <Link className="header-cta" href="/#contact">
-            Direct Contact <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <div className="assessment-shell">
         {submissionSuccess ? (
@@ -362,17 +347,69 @@ function RequestAssessmentForm() {
             </div>
 
             <div className="assessment-intro">
-              <span className="form-section-tag">PROJECT & ASSESSMENT SCOPING</span>
+              <span className="form-section-tag">PROJECT &amp; ASSESSMENT SCOPING</span>
               <h1>
-                Start a Project or <span>Request Scope.</span>
+                Start a Project or <span className="text-lime-cobalt">Request Scope.</span>
               </h1>
               <p className="lede">
-                Initiate a scoped software engineering engagement (Web Applications, Websites, Mobile Apps) or offensive security assessment (VA/PT, Cloud, Red Team). All details submitted are strictly protected under confidentiality and least-privilege protocols.
+                Initiate a scoped offensive security assessment (Web, API, Mobile, Cloud, Source Code, Red Team) or secure engineering engagement. All details are handled confidentially.
               </p>
+
+              {/* 3-Step Visual Progress Tracker */}
+              <div className="wizard-progress" style={{ marginTop: "24px" }} aria-label="Scoping steps">
+                <div
+                  className={`wizard-step-pill ${
+                    formData.contact.full_name && formData.contact.business_email && formData.contact.company_name
+                      ? "completed"
+                      : "active"
+                  }`}
+                >
+                  <span className="wizard-step-num">1</span>
+                  <div>
+                    <div style={{ color: "#fff", fontWeight: 700 }}>Contact Details</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>Name, email &amp; company</div>
+                  </div>
+                </div>
+                <div
+                  className={`wizard-step-pill ${
+                    formData.contact.full_name && formData.contact.business_email && formData.contact.company_name
+                      ? formData.privacy_acknowledgement.accepted
+                        ? "completed"
+                        : "active"
+                      : ""
+                  }`}
+                >
+                  <span className="wizard-step-num">2</span>
+                  <div>
+                    <div style={{ color: "#fff", fontWeight: 700 }}>Scope &amp; Targets</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>Service, stack &amp; timeline</div>
+                  </div>
+                </div>
+                <div
+                  className={`wizard-step-pill ${
+                    formData.privacy_acknowledgement.accepted ? "active" : ""
+                  }`}
+                >
+                  <span className="wizard-step-num">3</span>
+                  <div>
+                    <div style={{ color: "#fff", fontWeight: 700 }}>NDA &amp; Submit</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>Authorization &amp; send</div>
+                  </div>
+                </div>
+              </div>
+
+              {schedulingUrl && (
+                <div style={{ marginBottom: "18px" }}>
+                  <a href={schedulingUrl} target="_blank" rel="noopener noreferrer" className="btn-3d-cobalt">
+                    Prefer a quick call? Schedule 15-min Scoping ↗
+                  </a>
+                </div>
+              )}
+
               <div className="assessment-disclaimer">
                 <span>🛡️</span>
                 <span>
-                  Inquiry & qualification only. Offensive testing requires signed rules of engagement and verified scope before commencement.
+                  Inquiry &amp; qualification only. Offensive testing requires signed rules of engagement and verified scope before commencement.
                 </span>
               </div>
             </div>
@@ -1218,12 +1255,14 @@ function RequestAssessmentForm() {
             </div>
 
             {/* Submit Action */}
+            <TurnstileWidget onVerify={setTurnstileToken} />
             <div className="form-submit-row">
               <button
                 type="submit"
-                className="submit-btn"
+                className="btn-3d-lime"
                 disabled={submitting}
                 aria-busy={submitting}
+                style={{ padding: "15px 32px", fontSize: "15px" }}
               >
                 {submitting ? (
                   <>
@@ -1246,22 +1285,7 @@ function RequestAssessmentForm() {
         )}
       </div>
 
-      {/* Footer */}
-      <footer className="site-footer">
-        <div className="brand">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing Logo" />
-          <span className="brand-name">AEGIS WING</span>
-        </div>
-        <span>High-Performance Engineering & Offensive Security · Chennai, India</span>
-        <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-          <a href="mailto:contact@aegiswing.com" style={{ color: "#fff", fontWeight: 600, textDecoration: "underline" }}>
-            contact@aegiswing.com
-          </a>
-          <Link href="/standards">Standards</Link>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/">Back to top ↑</Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

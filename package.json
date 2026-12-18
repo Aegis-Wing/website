@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start"
+    "start": "next start",
+    "test:mail": "node scripts/test-mail.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.11",

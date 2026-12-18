@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { CORE_FRAMEWORKS } from "./lib/standards-data";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import TurnstileWidget from "./components/TurnstileWidget";
 
 const threatTargets = [
   {
@@ -96,6 +99,7 @@ export default function Home() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [submittedRef, setSubmittedRef] = useState(null);
   const [submittedDetails, setSubmittedDetails] = useState(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const previousY = useRef(0);
   const reduceMotion = useReducedMotion();
@@ -235,12 +239,13 @@ export default function Home() {
         access_model: "grey_box",
         timeline: "within_2_4_weeks",
         objectives: (quickForm.message || "").trim(),
-        tech_stack: ["Next.js", "React", "Node.js", "AWS", "PostgreSQL"],
+        tech_stack: [],
       },
       privacy_acknowledgement: {
         accepted: quickForm.consent,
       },
       bot_field: quickForm.bot_field,
+      turnstile_token: turnstileToken || undefined,
     };
 
     try {
@@ -293,57 +298,20 @@ export default function Home() {
 
   return (
     <main className="page-shell">
-      {/* Sticky Framer Navbar with Zero Alignment Overflow */}
-      <motion.header
-        className="site-header"
-        initial={false}
-        animate={{ y: navVisible ? 0 : -80 }}
-        transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <Link className="brand" href="/" aria-label="Aegis Wing home">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing Logo" />
-          <span className="brand-name">AEGIS WING</span>
-        </Link>
-
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#vapt" style={{ color: "#ffffff", fontWeight: 600 }}>
-            Offensive Security
-          </a>
-          <a href="#standards-matrix">Standards</a>
-          <a href="#capabilities">Engineering</a>
-          <a href="#reports">CISA KEV</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div className="header-actions">
-          <button
-            type="button"
-            className="header-mail-link"
-            onClick={copyEmail}
-            title="Click to copy email address"
-          >
-            <span>✉</span>
-            <span>{copiedMail ? "Copied!" : "contact@aegiswing.com"}</span>
-          </button>
-          <Link className="header-cta" href="/request-assessment?service=web_vapt">
-            Request Scope →
-          </Link>
-        </div>
-      </motion.header>
+      <SiteHeader visible={navVisible} />
 
       {/* =====================================================================
-          HERO SECTION (OFFENSIVE SECURITY PRIORITY + MOVING CYBER BEAMS)
+          HERO SECTION (MIDNIGHT + LIGHTNING COBALT + ACID LIME 3D)
           ===================================================================== */}
       <motion.section
         className="hero"
         id="top"
-        initial={{ opacity: 0, y: 32 }}
+        initial={{ opacity: 0, y: 26 }}
         whileInView={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -24 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Innovative Cyber Lines & Radar Scan Animations */}
+        {/* Subtle Cyber Grid & Moving Beams */}
         <div className="cyber-lines-overlay" aria-hidden="true">
           <div className="cyber-grid-mesh" />
           <div className="moving-laser-h track-1" />
@@ -355,35 +323,56 @@ export default function Home() {
 
         <div className="hero-glow" aria-hidden="true" />
 
-        <div className="hero-pill-badge" style={{ borderColor: "rgba(255, 51, 68, 0.3)" }}>
-          <span className="hero-pill-dot" style={{ background: "#ff3344", boxShadow: "0 0 10px #ff3344" }} />
-          <span>OFFENSIVE SECURITY & THREAT MITIGATION · CHENNAI, INDIA</span>
+        <div
+          className="hero-pill-badge"
+          style={{
+            borderColor: "rgba(59, 130, 246, 0.38)",
+            background: "rgba(11, 17, 34, 0.78)",
+          }}
+        >
+          <span
+            className="hero-pill-dot"
+            style={{ background: "#b8ff00", boxShadow: "0 0 12px #b8ff00" }}
+          />
+          <span style={{ color: "#e2e8f0" }}>
+            AEGIS WING SECURITY SOLUTIONS · NEXT-GEN SECURITY &amp; ENGINEERING
+          </span>
         </div>
 
-        <h1 className="hero-title">
-          <span>Offensive Security &amp;</span>
+        <h1 className="hero-title" style={{ letterSpacing: "-0.03em" }}>
+          <span>Built by the </span>
+          <span className="text-cobalt">Next Gen.</span>
           <br />
-          <span className="accent-red">Penetration Testing.</span>
+          <span>Driven by </span>
+          <span className="text-lime">Reputation.</span>
         </h1>
 
-        <p className="hero-subtitle">
-          We uncover and neutralize critical vulnerabilities before adversaries exploit them. Authorized adversary simulations, Web, Mobile, API, and Cloud infrastructure penetration testing - informed by OWASP, NIST, and CIS standards and backed by full-stack engineering.
+        <p className="hero-subtitle" style={{ color: "#b6c2dc" }}>
+          Manual-precision VAPT for Web, API, Mobile, Cloud, and Source Code - backed by full-stack engineering. Proof over promises. Zero shortcuts. Every engagement defines our name.
         </p>
 
         <div className="hero-cta-group">
           <Link
-            className="pill-primary-btn"
+            className="btn-3d-lime"
             href="/request-assessment?service=web_vapt"
             style={{ padding: "14px 30px", fontSize: "14px" }}
           >
             Book an Assessment →
           </Link>
           <a
-            className="pill-secondary-btn"
-            href="#standards-matrix"
+            className="btn-3d-cobalt"
+            href="/aegis-wing-security-solutions-corporate-deck.pdf"
+            download
             style={{ padding: "14px 26px", fontSize: "14px" }}
           >
-            Explore Standards & Frameworks ↓
+            Download Corporate Deck ↓
+          </a>
+          <a
+            className="btn-3d-glass"
+            href="#standards-matrix"
+            style={{ padding: "14px 24px", fontSize: "14px" }}
+          >
+            Explore Standards ↓
           </a>
         </div>
 
@@ -638,6 +627,45 @@ export default function Home() {
       </motion.section>
 
       {/* =====================================================================
+          ENGAGEMENT SNAPSHOT STRIP (3D GLOSSY SQUIRCLES)
+          ===================================================================== */}
+      <div className="snapshot-strip" aria-label="Engagement highlights">
+        <div className="glossy-card snapshot-item shake-on-hover">
+          <div className="icon-3d-lime" aria-hidden="true">◎</div>
+          <div>
+            <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
+              Our Ideology
+            </div>
+            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.4 }}>
+              Proof over promises. Zero shortcuts. Manual precision over scanner dumps.
+            </div>
+          </div>
+        </div>
+        <div className="glossy-card snapshot-item shake-on-hover">
+          <div className="icon-3d-cobalt" aria-hidden="true">🛡</div>
+          <div>
+            <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
+              Global Standards
+            </div>
+            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.4 }}>
+              OWASP, NIST SP 800-115, MASVS, and CIS-informed testing under signed RoE.
+            </div>
+          </div>
+        </div>
+        <div className="glossy-card snapshot-item shake-on-hover">
+          <div className="icon-3d-lime" aria-hidden="true">✦</div>
+          <div>
+            <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
+              Direct Team Access
+            </div>
+            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.4 }}>
+              Work directly with our Chennai team: contact@aegiswing.com
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* =====================================================================
           SECTION: RECOGNIZED STANDARDS & METHODOLOGIES (ON APPLICATION INTERFACE)
           ===================================================================== */}
       <motion.section
@@ -646,7 +674,7 @@ export default function Home() {
         initial={{ opacity: 0, y: 36 }}
         whileInView={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -24 }}
-        viewport={{ once: false, amount: 0.15, margin: "-40px" }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="standards-section-header">
@@ -735,7 +763,7 @@ export default function Home() {
         initial={{ opacity: 0, y: 36 }}
         whileInView={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -24 }}
-        viewport={{ once: false, amount: 0.15, margin: "-40px" }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="section-header-centered">
@@ -855,7 +883,7 @@ export default function Home() {
         initial={{ opacity: 0, y: 36 }}
         whileInView={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -24 }}
-        viewport={{ once: false, amount: 0.15, margin: "-40px" }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="cisa-dark-panel">
@@ -928,7 +956,7 @@ export default function Home() {
         initial={{ opacity: 0, y: 36 }}
         whileInView={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -24 }}
-        viewport={{ once: false, amount: 0.15, margin: "-40px" }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div>
@@ -1125,11 +1153,13 @@ export default function Home() {
                   )}
                 </div>
 
+                <TurnstileWidget onVerify={setTurnstileToken} />
+
                 <button
                   type="submit"
-                  className="pill-primary-btn"
+                  className="btn-3d-lime"
                   disabled={sending}
-                  style={{ width: "100%", justifyContent: "center", padding: "14px", fontSize: "14px", background: "#ffffff", color: "#000" }}
+                  style={{ width: "100%", padding: "15px", fontSize: "14px" }}
                 >
                   {sending ? "Submitting Inquiry…" : "Submit Scoping Inquiry →"}
                 </button>
@@ -1156,30 +1186,66 @@ export default function Home() {
       </motion.section>
 
       {/* =====================================================================
-          SITE FOOTER
+          CORPORATE DECK: HONEST DELIVERY 3D SPHERE TIMELINE
           ===================================================================== */}
-      <footer className="site-footer">
-        <Link className="brand" href="/" aria-label="Aegis Wing home">
-          <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing" />
-          <span className="brand-name" style={{ fontSize: "16px" }}>AEGIS WING</span>
-        </Link>
-
-        <div>
-          <span>Direct Contact: </span>
-          <a href="mailto:contact@aegiswing.com" style={{ color: "#fff", fontWeight: 600, textDecoration: "underline" }}>
-            contact@aegiswing.com
-          </a>
-          <span> · Chennai, India</span>
+      <motion.section
+        style={{ maxWidth: "1180px", margin: "0 auto 72px", padding: "0 24px" }}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div style={{ textAlign: "center", marginBottom: "20px" }}>
+          <span
+            style={{
+              font: "700 11px/1 var(--mono)",
+              letterSpacing: "0.14em",
+              color: "#60a5fa",
+              textTransform: "uppercase",
+            }}
+          >
+            EXECUTION &amp; PARTNERSHIP
+          </span>
+          <h2
+            style={{
+              fontSize: "clamp(28px, 3.6vw, 44px)",
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              margin: "12px 0 10px",
+            }}
+          >
+            <span>Honest </span>
+            <span className="text-cobalt-lime">Delivery.</span>
+            <span> Zero Overpromising.</span>
+          </h2>
+          <p style={{ color: "var(--text-secondary)", fontSize: "15px", maxWidth: "620px", margin: "0 auto" }}>
+            Direct partnership with our Chennai founding team. Proof over promises. Zero shortcuts.
+          </p>
         </div>
 
-        <div style={{ display: "flex", gap: "20px" }}>
-          <Link href="/standards">Standards &amp; Methodologies</Link>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/request-assessment">Assessment Portal</Link>
-          <Link href="/admin">Ops Console</Link>
-          <a href="#top">Back to top ↑</a>
+        <div className="deck-process-grid">
+          {[
+            { num: "01", title: "Realistic Scoping", desc: "Signed Rules of Engagement with clear scope and honest timelines.", variant: "cobalt" },
+            { num: "02", title: "Manual Testing", desc: "OWASP, NIST, and CIS-aligned verification over scanner dumps.", variant: "lime" },
+            { num: "03", title: "PoCs & Fixes", desc: "CVSS severity ratings, reproducible evidence, and clear code fixes.", variant: "cobalt" },
+            { num: "04", title: "Patch Retest", desc: "Closure verification retesting where included in the engagement scope.", variant: "lime" },
+          ].map((step) => (
+            <div key={step.num} className="glossy-card deck-process-step shake-on-hover">
+              <div className={step.variant === "lime" ? "sphere-3d-lime" : "sphere-3d-cobalt"}>
+                {step.num}
+              </div>
+              <h3 style={{ fontSize: "19px", fontWeight: 800, margin: 0, color: "#fff", letterSpacing: "-0.02em" }}>
+                {step.title}
+              </h3>
+              <p style={{ fontSize: "14px", color: "var(--text-secondary)", lineHeight: 1.55, margin: 0 }}>
+                {step.desc}
+              </p>
+            </div>
+          ))}
         </div>
-      </footer>
+      </motion.section>
+
+      <SiteFooter />
     </main>
   );
 }
