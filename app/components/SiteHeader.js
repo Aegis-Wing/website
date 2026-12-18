@@ -5,11 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
-  { href: "/#vapt", label: "Offensive Security" },
   { href: "/services/web-vapt", label: "Services" },
   { href: "/standards", label: "Standards" },
-  { href: "/aegis-wing-security-solutions-corporate-deck.pdf", label: "Deck PDF", external: true },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#vapt", label: "Disciplines" },
+  { href: "/#contact", label: "Scope" },
+  { href: "/aegis-wing-security-solutions-corporate-deck.pdf", label: "Deck", external: true },
 ];
 
 export default function SiteHeader({ visible = true }) {
@@ -57,8 +57,19 @@ export default function SiteHeader({ visible = true }) {
           transform: visible ? "translateY(0)" : "translateY(-84px)",
         }}
       >
-        <Link className="brand" href="/" aria-label="Aegis Wing home">
+        <Link className="brand" href="/" aria-label="Aegis Wing home" style={{ gap: "10px" }}>
           <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing" />
+          <span
+            style={{
+              font: "800 11px/1 var(--mono)",
+              letterSpacing: "0.18em",
+              color: "#94a3b8",
+              paddingLeft: "10px",
+              borderLeft: "1px solid rgba(148, 163, 184, 0.28)",
+            }}
+          >
+            WING
+          </span>
         </Link>
 
         <nav className="main-nav" aria-label="Main navigation">
@@ -103,7 +114,7 @@ export default function SiteHeader({ visible = true }) {
             <span>{copiedMail ? "Copied!" : "contact@aegiswing.com"}</span>
           </button>
           <Link className="header-cta" href="/request-assessment?service=web_vapt" prefetch>
-            Request Scope →
+            Book an Assessment →
           </Link>
         </div>
 

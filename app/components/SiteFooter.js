@@ -17,11 +17,22 @@ export default function SiteFooter() {
           alignItems: "flex-start",
         }}
       >
-        <Link className="brand" href="/" aria-label="Aegis Wing home">
+        <Link className="brand" href="/" aria-label="Aegis Wing home" style={{ gap: "10px" }}>
           <img className="brand-mark-footer" src="/aegis-logo.png" alt="Aegis Wing" />
+          <span
+            style={{
+              font: "800 10px/1 var(--mono)",
+              letterSpacing: "0.18em",
+              color: "#94a3b8",
+              paddingLeft: "10px",
+              borderLeft: "1px solid rgba(148, 163, 184, 0.28)",
+            }}
+          >
+            WING
+          </span>
         </Link>
         <span style={{ fontSize: "12px", color: "#94a3b8" }}>
-          Built by the Next Gen. Driven by Reputation. · Chennai, India
+          Aegis Wing · Built by the Next Gen. Driven by Reputation. · Chennai, India
         </span>
       </div>
 
@@ -47,6 +58,8 @@ export default function SiteFooter() {
           Corporate Deck ↓
         </a>
         <Link href="/privacy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
+        <a href="/.well-known/security.txt">security.txt</a>
       </div>
 
       <div

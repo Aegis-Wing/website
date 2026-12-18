@@ -16,6 +16,8 @@ const threatTargets = [
     standards: "OWASP WSTG v4.2 · OWASP ASVS L2 · OWASP Top 10",
     vectors: "BOLA, IDOR, SSRF, Broken Auth, SQLi, Business Logic",
     accessModel: "Grey-box Credentials or Black-box External Perimeter",
+    duration: "5-10 Business Days",
+    deliverables: "Exec Report + Reproducible PoCs + Retest",
     serviceCode: "web_vapt",
     summary:
       "Systematic penetration testing evaluating all authentication boundaries, business logic, session controls, and input handling.",
@@ -27,6 +29,8 @@ const threatTargets = [
     standards: "OWASP API Security Top 10:2023 · OWASP WSTG",
     vectors: "Broken Object Level Auth, Unrestricted Resource Consumption, Mass Assignment",
     accessModel: "REST, GraphQL, gRPC Schema & Token Access",
+    duration: "4-8 Business Days",
+    deliverables: "Endpoint Matrix + PoC Requests + Fixes",
     serviceCode: "api_vapt",
     summary:
       "Deep-tier API security assessments probing object authorization, rate limiting, token forgery, and tenant boundary leakage.",
@@ -38,6 +42,8 @@ const threatTargets = [
     standards: "OWASP MASVS v2.0 · OWASP MASTG · MASWE",
     vectors: "Insecure Local Storage, Cryptography Weaknesses, Reverse Engineering, IPC Flaws",
     accessModel: "IPA & APK Binary Testing, MitM Interception",
+    duration: "5-10 Business Days",
+    deliverables: "MASVS Findings + Screenshots + Patch Guide",
     serviceCode: "mobile_vapt",
     summary:
       "Static binary reverse engineering and dynamic run-time instrumentation to identify mobile privacy, keychain, and transport flaws.",
@@ -49,6 +55,8 @@ const threatTargets = [
     standards: "CIS Benchmarks Level 1 and 2 · CSA Cloud Controls Matrix",
     vectors: "IAM Privilege Escalation, S3 Bucket ACLs, Insecure Security Groups, Metadata SSRF",
     accessModel: "Audited Read-Only Tenant IAM Role",
+    duration: "3-7 Business Days",
+    deliverables: "CIS Misconfig Register + Hardening Snippets",
     serviceCode: "cloud_infra",
     summary:
       "Hardening cloud perimeter configurations, IAM least-privilege policies, secret management, and network exposure.",
@@ -60,6 +68,8 @@ const threatTargets = [
     standards: "MITRE ATT&CK Framework · NIST SP 800-115",
     vectors: "External Perimeter Breach, EDR Bypass, Lateral Movement, Active Directory Pivot",
     accessModel: "Scenario-based Black-box with Signed Rules of Engagement",
+    duration: "2-4 Weeks",
+    deliverables: "Attack Path Narrative + Detection Gaps + Debrief",
     serviceCode: "red_team",
     summary:
       "Full-scope objective-driven adversarial simulation testing incident response detection and defensive perimeter resilience.",
@@ -92,6 +102,8 @@ export default function Home() {
     email: "",
     company: "",
     service: "web_vapt",
+    timeline: "within_2_4_weeks",
+    nda_required: false,
     message: "",
     consent: false,
     bot_field: "",
@@ -121,25 +133,30 @@ export default function Home() {
       setRefreshing(true);
       setReportState("Loading CISA KEV catalog…");
       try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
-          { cache: "no-store" }
-        );
+        const response = await fetch("/api/v1/cisa-kev", { cache: "no-store" });
         if (!response.ok) throw new Error("CISA catalog unavailable");
         const catalog = await response.json();
-        if (!Array.isArray(catalog.vulnerabilities)) throw new Error("Format changed");
-        const latest = catalog.vulnerabilities
-          .filter((entry) => entry?.cveID && entry?.dateAdded)
-          .sort((a, b) => String(b.dateAdded).localeCompare(String(a.dateAdded)))
-          .slice(0, 10);
-        if (alive) {
+        const latest = Array.isArray(catalog.vulnerabilities)
+          ? catalog.vulnerabilities.slice(0, 10)
+          : [];
+        if (alive && latest.length > 0) {
           setEntries(latest);
-          setReportState(`CISA live feed · ${catalog.dateReleased || "current"}`);
+          const label =
+            catalog.source === "live_cached"
+              ? "CISA cached feed"
+              : "CISA verified snapshot";
+          const updatedDate = catalog.lastUpdated
+            ? new Date(catalog.lastUpdated).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+              })
+            : "current";
+          setReportState(`${label} · Updated ${updatedDate}`);
         }
       } catch {
         if (alive) {
-          setEntries([]);
-          setReportState("CISA catalog temporarily unavailable via direct feed.");
+          setReportState("CISA watch refresh queued. Please retry shortly.");
         }
       } finally {
         if (alive) setRefreshing(false);
@@ -237,10 +254,11 @@ export default function Home() {
         service: quickForm.service,
         environment: "production",
         access_model: "grey_box",
-        timeline: "within_2_4_weeks",
+        timeline: quickForm.timeline || "within_2_4_weeks",
         objectives: (quickForm.message || "").trim(),
         tech_stack: [],
       },
+      nda_required: quickForm.nda_required ? "yes" : "unsure",
       privacy_acknowledgement: {
         accepted: quickForm.consent,
       },
@@ -347,8 +365,11 @@ export default function Home() {
           <span className="text-lime">Reputation.</span>
         </h1>
 
-        <p className="hero-subtitle mask-reveal mask-reveal-delay-1" style={{ color: "#b6c2dc" }}>
-          Manual-precision VAPT for Web, API, Mobile, Cloud, and Source Code - backed by full-stack engineering. Proof over promises. Zero shortcuts. Every engagement defines our name.
+        <p
+          className="hero-subtitle mask-reveal mask-reveal-delay-1"
+          style={{ color: "#b6c2dc", maxWidth: "60ch", textWrap: "balance" }}
+        >
+          Manual-precision VAPT for Web, API, Mobile, Cloud, and Source Code - backed by full-stack engineering. Proof over promises, zero shortcuts.
         </p>
 
         <div className="hero-cta-group">
@@ -442,11 +463,19 @@ export default function Home() {
               </div>
 
               <div className="threat-detail-col">
-                <span className="threat-detail-label">AUTHORIZATION & ACCESS MODEL</span>
+                <span className="threat-detail-label">AUTHORIZATION &amp; ACCESS MODEL</span>
                 <span className="threat-detail-val" style={{ color: "#ffffff" }}>
                   {selectedTarget.accessModel}
                 </span>
                 <span className="threat-detail-sub">Signed Rules of Engagement (RoE)</span>
+              </div>
+
+              <div className="threat-detail-col">
+                <span className="threat-detail-label">TYPICAL DURATION &amp; DELIVERABLES</span>
+                <span className="threat-detail-val" style={{ color: "#b8ff00" }}>
+                  {selectedTarget.duration}
+                </span>
+                <span className="threat-detail-sub">{selectedTarget.deliverables}</span>
               </div>
             </div>
 
@@ -1139,6 +1168,46 @@ export default function Home() {
                       <option value="website_dev">Website Design &amp; Development</option>
                       <option value="mobile_app_dev">Mobile Application Development</option>
                     </select>
+                  </div>
+                </div>
+
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "16px" }}>
+                  <div>
+                    <label style={{ display: "block", fontSize: "12px", color: "#888", marginBottom: "6px" }}>Target Timeline</label>
+                    <select
+                      className="dark-select"
+                      value={quickForm.timeline}
+                      onChange={(e) => handleInputChange("timeline", e.target.value)}
+                    >
+                      <option value="asap">Immediate (As soon as possible)</option>
+                      <option value="within_2_4_weeks">Within 2-4 weeks</option>
+                      <option value="within_1_3_months">This Quarter (1-3 months)</option>
+                      <option value="planning">Planning / Budgeting stage</option>
+                    </select>
+                  </div>
+
+                  <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: "8px" }}>
+                    <label
+                      htmlFor="quick_nda"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        fontSize: "12px",
+                        color: "#cbd5e1",
+                        cursor: "pointer",
+                        minHeight: "36px",
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        id="quick_nda"
+                        checked={quickForm.nda_required}
+                        onChange={(e) => handleInputChange("nda_required", e.target.checked)}
+                        style={{ accentColor: "#b8ff00", width: "16px", height: "16px" }}
+                      />
+                      <span>Require Mutual NDA before kickoff</span>
+                    </label>
                   </div>
                 </div>
 

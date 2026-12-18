@@ -11,6 +11,7 @@ export default function sitemap() {
     { path: "/services/cloud-security", priority: 0.9, changeFrequency: "monthly" },
     { path: "/request-assessment", priority: 0.85, changeFrequency: "monthly" },
     { path: "/privacy", priority: 0.4, changeFrequency: "yearly" },
+    { path: "/terms", priority: 0.4, changeFrequency: "yearly" },
   ];
 
   return routes.map((route) => ({

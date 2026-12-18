@@ -82,15 +82,27 @@ body {
 }
 
 .watermark-logo-image {
-  width: min(980px, 88vw);
+  width: min(920px, 84vw);
   height: auto;
-  max-height: 45vh;
+  max-height: 42vh;
   object-fit: contain;
-  opacity: 0.045;
-  filter: drop-shadow(0 0 90px rgba(184, 255, 0, 0.12));
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.75) 65%, transparent 92%);
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.75) 65%, transparent 92%);
+  opacity: 0.025;
+  filter: drop-shadow(0 0 60px rgba(37, 99, 235, 0.08));
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0.7) 60%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0.7) 60%, transparent 90%);
   transform: translateZ(0);
+}
+
+/* Properly hide anti-spam honeypot from visual & assistive flow */
+.honeypot-field {
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .site-content-layer {
@@ -2835,12 +2847,12 @@ h1.hero-title span.accent-red {
   font: 800 14px/1 var(--sans);
   letter-spacing: -0.01em;
   color: #061000;
-  background: linear-gradient(180deg, #dcff66 0%, #b8ff00 58%, #8ed400 100%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(180deg, #d7ff5e 0%, #b8ff00 100%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
-    0 10px 26px rgba(184, 255, 0, 0.3),
-    0 3px 0 #5b8e00,
-    inset 0 2px 2px rgba(255, 255, 255, 0.75);
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 2px 0 #5b8e00,
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
   text-decoration: none;
@@ -2850,15 +2862,15 @@ h1.hero-title span.accent-red {
 .btn-3d-lime:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 14px 34px rgba(184, 255, 0, 0.42),
-    0 4px 0 #5b8e00,
-    inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    0 8px 20px rgba(184, 255, 0, 0.18),
+    0 3px 0 #5b8e00,
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 
 .btn-3d-lime:active {
   transform: translateY(1px);
   box-shadow:
-    0 4px 12px rgba(184, 255, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.3),
     0 1px 0 #5b8e00;
 }
 
@@ -2874,12 +2886,12 @@ h1.hero-title span.accent-red {
   font: 700 14px/1 var(--sans);
   letter-spacing: -0.01em;
   color: #ffffff;
-  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 56%, #1d4ed8 100%);
-  border: 1px solid rgba(191, 219, 254, 0.45);
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 1px solid rgba(191, 219, 254, 0.35);
   box-shadow:
-    0 10px 26px rgba(37, 99, 235, 0.36),
-    0 3px 0 #1e3a8a,
-    inset 0 2px 2px rgba(255, 255, 255, 0.55);
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 2px 0 #1e3a8a,
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.2s ease;
   text-decoration: none;
@@ -2889,9 +2901,9 @@ h1.hero-title span.accent-red {
 .btn-3d-cobalt:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 14px 34px rgba(37, 99, 235, 0.5),
-    0 4px 0 #1e3a8a,
-    inset 0 2px 3px rgba(255, 255, 255, 0.65);
+    0 8px 20px rgba(37, 99, 235, 0.22),
+    0 3px 0 #1e3a8a,
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 
 .btn-3d-glass {
@@ -2918,18 +2930,18 @@ h1.hero-title span.accent-red {
   color: #ffffff;
 }
 
-/* Override harsh primary pill globally to match sleek glossy lime */
+/* Override harsh primary pill globally to match sleek crisp lime */
 .header-cta {
-  background: linear-gradient(180deg, #dcff66 0%, #b8ff00 100%);
+  background: linear-gradient(180deg, #d7ff5e 0%, #b8ff00 100%);
   color: #061000 !important;
   font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 6px 20px rgba(184, 255, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.75);
 }
 
 .header-cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(184, 255, 0, 0.4);
+  box-shadow: 0 6px 16px rgba(184, 255, 0, 0.2);
 }
 
 .header-mail-link {
@@ -3003,7 +3015,7 @@ h1.hero-title span.accent-red {
   color: #b8ff00;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 820px) {
   .main-nav,
   .header-actions {
     display: none !important;
