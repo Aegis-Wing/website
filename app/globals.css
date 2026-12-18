@@ -3403,3 +3403,10 @@ samp {
 .dark-textarea {
   transition-duration: 0.24s !important;
 }
+
+/* Remove legacy straight red/blue horizontal & vertical sweeping lasers */
+.moving-laser-h,
+.moving-laser-v,
+.radar-sweep-bar {
+  display: none !important;
+}

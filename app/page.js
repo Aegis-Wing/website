@@ -7,6 +7,7 @@ import { CORE_FRAMEWORKS } from "./lib/standards-data";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import TurnstileWidget from "./components/TurnstileWidget";
+import AmbientElectricCanvas from "./components/AmbientElectricCanvas";
 
 const threatTargets = [
   {
@@ -329,14 +330,10 @@ export default function Home() {
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Subtle Cyber Grid & Moving Beams */}
+        {/* Subtle Randomized Electrical Arcs (Cobalt & Acid Lime) */}
         <div className="cyber-lines-overlay" aria-hidden="true">
           <div className="cyber-grid-mesh" />
-          <div className="moving-laser-h track-1" />
-          <div className="moving-laser-h track-2" />
-          <div className="moving-laser-v track-v1" />
-          <div className="moving-laser-v track-v2" />
-          <div className="radar-sweep-bar" />
+          <AmbientElectricCanvas />
         </div>
 
         <div className="hero-glow" aria-hidden="true" />
