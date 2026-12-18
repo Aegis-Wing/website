@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -13,7 +13,7 @@ const threatTargets = [
     id: "web_vapt",
     title: "01. Web Application Penetration Testing",
     label: "Web Application VAPT",
-    standards: "OWASP WSTG v4.2 · OWASP ASVS L2 · OWASP Top 10",
+    standards: "OWASP WSTG v4.2 Â· OWASP ASVS L2 Â· OWASP Top 10",
     vectors: "BOLA, IDOR, SSRF, Broken Auth, SQLi, Business Logic",
     accessModel: "Grey-box Credentials or Black-box External Perimeter",
     duration: "5-10 Business Days",
@@ -26,7 +26,7 @@ const threatTargets = [
     id: "api_vapt",
     title: "02. API & Microservices",
     label: "API & Microservices Security",
-    standards: "OWASP API Security Top 10:2023 · OWASP WSTG",
+    standards: "OWASP API Security Top 10:2023 Â· OWASP WSTG",
     vectors: "Broken Object Level Auth, Unrestricted Resource Consumption, Mass Assignment",
     accessModel: "REST, GraphQL, gRPC Schema & Token Access",
     duration: "4-8 Business Days",
@@ -39,7 +39,7 @@ const threatTargets = [
     id: "mobile_vapt",
     title: "03. Mobile App (iOS & Android)",
     label: "Mobile Application VAPT",
-    standards: "OWASP MASVS v2.0 · OWASP MASTG · MASWE",
+    standards: "OWASP MASVS v2.0 Â· OWASP MASTG Â· MASWE",
     vectors: "Insecure Local Storage, Cryptography Weaknesses, Reverse Engineering, IPC Flaws",
     accessModel: "IPA & APK Binary Testing, MitM Interception",
     duration: "5-10 Business Days",
@@ -52,7 +52,7 @@ const threatTargets = [
     id: "cloud_infra",
     title: "04. Cloud Configuration (AWS, Azure, GCP)",
     label: "Cloud Architecture & Tenant Hardening",
-    standards: "CIS Benchmarks Level 1 and 2 · CSA Cloud Controls Matrix",
+    standards: "CIS Benchmarks Level 1 and 2 Â· CSA Cloud Controls Matrix",
     vectors: "IAM Privilege Escalation, S3 Bucket ACLs, Insecure Security Groups, Metadata SSRF",
     accessModel: "Audited Read-Only Tenant IAM Role",
     duration: "3-7 Business Days",
@@ -65,7 +65,7 @@ const threatTargets = [
     id: "red_team",
     title: "05. Red Team Simulation",
     label: "Adversarial Red Team Simulation",
-    standards: "MITRE ATT&CK Framework · NIST SP 800-115",
+    standards: "MITRE ATT&CK Framework Â· NIST SP 800-115",
     vectors: "External Perimeter Breach, EDR Bypass, Lateral Movement, Active Directory Pivot",
     accessModel: "Scenario-based Black-box with Signed Rules of Engagement",
     duration: "2-4 Weeks",
@@ -79,7 +79,7 @@ const threatTargets = [
 export default function Home() {
   const [navVisible, setNavVisible] = useState(true);
   const [entries, setEntries] = useState([]);
-  const [reportState, setReportState] = useState("Loading CISA KEV catalog…");
+  const [reportState, setReportState] = useState("Loading CISA KEV catalogâ€¦");
   const [refreshing, setRefreshing] = useState(false);
   const [reportRequest, setReportRequest] = useState(0);
   const [formStatus, setFormStatus] = useState({ type: "", text: "", ref: "" });
@@ -131,7 +131,7 @@ export default function Home() {
     let alive = true;
     const loadReports = async () => {
       setRefreshing(true);
-      setReportState("Loading CISA KEV catalog…");
+      setReportState("Loading CISA KEV catalogâ€¦");
       try {
         const response = await fetch("/api/v1/cisa-kev", { cache: "no-store" });
         if (!response.ok) throw new Error("CISA catalog unavailable");
@@ -152,7 +152,7 @@ export default function Home() {
                 day: "numeric",
               })
             : "current";
-          setReportState(`${label} · Updated ${updatedDate}`);
+          setReportState(`${label} Â· Updated ${updatedDate}`);
         }
       } catch {
         if (alive) {
@@ -240,7 +240,7 @@ export default function Home() {
     }
 
     setSending(true);
-    setFormStatus({ type: "loading", text: "Recording security inquiry…" });
+    setFormStatus({ type: "loading", text: "Recording security inquiryâ€¦" });
 
     const payload = {
       contact: {
@@ -353,7 +353,7 @@ export default function Home() {
             style={{ background: "#b8ff00", boxShadow: "0 0 12px #b8ff00" }}
           />
           <span style={{ color: "#e2e8f0" }}>
-            AEGIS WING SECURITY SOLUTIONS · NEXT-GEN SECURITY &amp; ENGINEERING
+            AEGIS WING SECURITY SOLUTIONS Â· NEXT-GEN SECURITY &amp; ENGINEERING
           </span>
         </div>
 
@@ -378,7 +378,7 @@ export default function Home() {
             href="/request-assessment?service=web_vapt"
             style={{ padding: "14px 30px", fontSize: "14px" }}
           >
-            Book an Assessment →
+            Book an Assessment â†’
           </Link>
           <a
             className="btn-3d-cobalt"
@@ -386,14 +386,14 @@ export default function Home() {
             download
             style={{ padding: "14px 26px", fontSize: "14px" }}
           >
-            Download Corporate Deck ↓
+            Download Corporate Deck â†“
           </a>
           <a
             className="btn-3d-glass"
             href="#standards-matrix"
             style={{ padding: "14px 24px", fontSize: "14px" }}
           >
-            Explore Standards ↓
+            Explore Standards â†“
           </a>
         </div>
 
@@ -405,7 +405,7 @@ export default function Home() {
           <div className="threat-config-card border-beam-box">
             <div className="threat-config-header">
               <span className="threat-config-title">
-                <span>⚡</span> ACTIVE ATTACK SURFACE CONFIGURATOR
+                <span>âš¡</span> ACTIVE ATTACK SURFACE CONFIGURATOR
               </span>
               <span style={{ fontSize: "11px", fontFamily: "var(--mono)", color: "var(--text-muted)" }}>
                 SELECT TARGET ESTATE TO INSPECT METHODOLOGY
@@ -448,7 +448,7 @@ export default function Home() {
             <div className="threat-details-grid">
               <div className="threat-detail-col">
                 <span className="threat-detail-label">STANDARDS & GUIDANCE</span>
-                <span className="threat-detail-val" style={{ color: "#70b4ff" }}>
+                <span className="threat-detail-val" style={{ color: "#60a5fa" }}>
                   {selectedTarget.standards}
                 </span>
                 <span className="threat-detail-sub">Rigorous procedural testing criteria</span>
@@ -456,7 +456,7 @@ export default function Home() {
 
               <div className="threat-detail-col">
                 <span className="threat-detail-label">SIMULATED ATTACK VECTORS</span>
-                <span className="threat-detail-val" style={{ color: "#ff8892" }}>
+                <span className="threat-detail-val" style={{ color: "#60a5fa" }}>
                   {selectedTarget.vectors}
                 </span>
                 <span className="threat-detail-sub">Real-world adversary exploitation</span>
@@ -486,9 +486,9 @@ export default function Home() {
               <Link
                 href={`/request-assessment?service=${selectedTarget.serviceCode}`}
                 className="pill-primary-btn"
-                style={{ padding: "10px 20px", fontSize: "12px", background: "#ff3344", color: "#ffffff", borderColor: "#ff3344" }}
+                style={{ padding: "10px 20px", fontSize: "12px", background: "#2563eb", color: "#ffffff", borderColor: "#2563eb" }}
               >
-                Scope This Engagement →
+                Scope This Engagement â†’
               </Link>
             </div>
           </div>
@@ -531,8 +531,8 @@ export default function Home() {
               </div>
 
               <div className="canvas-toolbar-actions">
-                <span className="canvas-status-tag" style={{ color: "#ff5566", background: "rgba(255, 51, 68, 0.12)" }}>
-                  ● OFFENSIVE OPS ACTIVE
+                <span className="canvas-status-tag" style={{ color: "#60a5fa", background: "rgba(37, 99, 235, 0.12)" }}>
+                  â— OFFENSIVE OPS ACTIVE
                 </span>
               </div>
             </div>
@@ -542,30 +542,30 @@ export default function Home() {
                 <div style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: "24px", minHeight: "380px", textAlign: "left" }}>
                   <div style={{ background: "#141414", border: "1px solid var(--border-strong)", borderRadius: "14px", padding: "24px" }}>
                     <div style={{ font: "700 12px var(--mono)", color: "var(--accent-red)", marginBottom: "14px" }}>
-                      OFFENSIVE ATTACK SURFACE TELEMETRY · RECENT RUN
+                      OFFENSIVE ATTACK SURFACE TELEMETRY Â· RECENT RUN
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "13px" }}>
-                      <div style={{ padding: "12px 14px", background: "#181818", borderLeft: "3px solid #00e599", borderRadius: "4px" }}>
+                      <div style={{ padding: "12px 14px", background: "#0d152c", borderLeft: "3px solid #b8ff00", borderRadius: "4px" }}>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
                           <strong>OWASP WSTG-ATHN-02: Authentication Bypass</strong>
-                          <span style={{ font: "10px var(--mono)", color: "#00e599" }}>PASSED</span>
+                          <span style={{ font: "10px var(--mono)", color: "#b8ff00" }}>PASSED</span>
                         </div>
                         <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
                           Rigorous session replay, brute-force limits, and 2FA token boundaries verified.
                         </div>
                       </div>
 
-                      <div style={{ padding: "12px 14px", background: "#181818", borderLeft: "3px solid #00e599", borderRadius: "4px" }}>
+                      <div style={{ padding: "12px 14px", background: "#0d152c", borderLeft: "3px solid #b8ff00", borderRadius: "4px" }}>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
                           <strong>OWASP API1:2023 Broken Object Level Auth (BOLA)</strong>
-                          <span style={{ font: "10px var(--mono)", color: "#00e599" }}>PASSED</span>
+                          <span style={{ font: "10px var(--mono)", color: "#b8ff00" }}>PASSED</span>
                         </div>
                         <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
                           Multi-tenant tenant_id isolation enforced across all JSON-RPC &amp; REST routes.
                         </div>
                       </div>
 
-                      <div style={{ padding: "12px 14px", background: "#181818", borderLeft: "3px solid var(--accent-red)", borderRadius: "4px" }}>
+                      <div style={{ padding: "12px 14px", background: "#0d152c", borderLeft: "3px solid var(--accent-red)", borderRadius: "4px" }}>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
                           <strong>CIS Benchmark 2.1.5: S3 Bucket Public Access</strong>
                           <span style={{ font: "10px var(--mono)", color: "var(--accent-red)" }}>REMEDIATED</span>
@@ -579,17 +579,17 @@ export default function Home() {
 
                   <div style={{ background: "#141414", border: "1px solid var(--border-strong)", borderRadius: "14px", padding: "24px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                     <div>
-                      <div style={{ font: "700 12px var(--mono)", color: "#0070f3", marginBottom: "14px" }}>
+                      <div style={{ font: "700 12px var(--mono)", color: "#3b82f6", marginBottom: "14px" }}>
                         SECURITY POSTURE VERIFICATION
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "16px" }}>
-                        <div style={{ background: "#181818", padding: "14px", borderRadius: "8px" }}>
+                        <div style={{ background: "#0d152c", padding: "14px", borderRadius: "8px" }}>
                           <span style={{ fontSize: "10px", font: "10px var(--mono)", color: "var(--text-muted)" }}>TESTED ENDPOINTS</span>
                           <div style={{ fontSize: "24px", fontWeight: 800, color: "#fff", marginTop: "4px" }}>52 / 52</div>
                         </div>
-                        <div style={{ background: "#181818", padding: "14px", borderRadius: "8px" }}>
+                        <div style={{ background: "#0d152c", padding: "14px", borderRadius: "8px" }}>
                           <span style={{ fontSize: "10px", font: "10px var(--mono)", color: "var(--text-muted)" }}>POSTURE GRADE</span>
-                          <div style={{ fontSize: "24px", fontWeight: 800, color: "#00e599", marginTop: "4px" }}>GRADE A+</div>
+                          <div style={{ fontSize: "24px", fontWeight: 800, color: "#b8ff00", marginTop: "4px" }}>GRADE A+</div>
                         </div>
                       </div>
                       <p style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: 1.5, margin: 0 }}>
@@ -603,7 +603,7 @@ export default function Home() {
                         className="pill-primary-btn"
                         style={{ width: "100%", justifyContent: "center", padding: "12px 18px" }}
                       >
-                        Request Penetration Testing Scope →
+                        Request Penetration Testing Scope â†’
                       </Link>
                     </div>
                   </div>
@@ -613,31 +613,31 @@ export default function Home() {
               {activeCanvasTab === "standards_compliance" && (
                 <div style={{ background: "#111111", border: "1px solid var(--border-strong)", borderRadius: "14px", padding: "24px", textAlign: "left", minHeight: "380px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px" }}>
-                    <div style={{ font: "700 13px var(--mono)", color: "#0070f3" }}>
+                    <div style={{ font: "700 13px var(--mono)", color: "#3b82f6" }}>
                       ACTIVE STANDARDS CHECKLIST &amp; VERIFICATION MATRIX
                     </div>
                     <Link href="/standards" style={{ fontSize: "11px", fontFamily: "var(--mono)", color: "#fff", textDecoration: "underline" }}>
-                      View Full Standards Page ↗
+                      View Full Standards Page â†—
                     </Link>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" }}>
                     <div style={{ background: "#161616", padding: "16px", borderRadius: "10px", border: "1px solid var(--border-subtle)" }}>
-                      <span style={{ font: "700 12px var(--mono)", color: "#ff5566" }}>OWASP WSTG v4.2</span>
+                      <span style={{ font: "700 12px var(--mono)", color: "#60a5fa" }}>OWASP WSTG v4.2</span>
                       <h4 style={{ margin: "4px 0 6px", fontSize: "14px", color: "#fff" }}>Web Security Testing Guide</h4>
                       <p style={{ margin: 0, fontSize: "12px", color: "#888" }}>Comprehensive testing for web applications, logic flaws, and input handling.</p>
                     </div>
                     <div style={{ background: "#161616", padding: "16px", borderRadius: "10px", border: "1px solid var(--border-subtle)" }}>
-                      <span style={{ font: "700 12px var(--mono)", color: "#00e599" }}>OWASP ASVS L2</span>
+                      <span style={{ font: "700 12px var(--mono)", color: "#b8ff00" }}>OWASP ASVS L2</span>
                       <h4 style={{ margin: "4px 0 6px", fontSize: "14px", color: "#fff" }}>Application Security Verification</h4>
                       <p style={{ margin: 0, fontSize: "12px", color: "#888" }}>Rigorous technical application security controls for high-assurance services.</p>
                     </div>
                     <div style={{ background: "#161616", padding: "16px", borderRadius: "10px", border: "1px solid var(--border-subtle)" }}>
-                      <span style={{ font: "700 12px var(--mono)", color: "#70b4ff" }}>CIS BENCHMARKS</span>
+                      <span style={{ font: "700 12px var(--mono)", color: "#60a5fa" }}>CIS BENCHMARKS</span>
                       <h4 style={{ margin: "4px 0 6px", fontSize: "14px", color: "#fff" }}>Cloud &amp; Platform Hardening</h4>
                       <p style={{ margin: 0, fontSize: "12px", color: "#888" }}>Configuration baselines for AWS, Azure, GCP, and Kubernetes clusters.</p>
                     </div>
                     <div style={{ background: "#161616", padding: "16px", borderRadius: "10px", border: "1px solid var(--border-subtle)" }}>
-                      <span style={{ font: "700 12px var(--mono)", color: "#d2a8ff" }}>NIST SP 800-218</span>
+                      <span style={{ font: "700 12px var(--mono)", color: "#60a5fa" }}>NIST SP 800-218</span>
                       <h4 style={{ margin: "4px 0 6px", fontSize: "14px", color: "#fff" }}>Secure Software Development</h4>
                       <p style={{ margin: 0, fontSize: "12px", color: "#888" }}>Integrating secure architecture and supply chain defense throughout the SDLC.</p>
                     </div>
@@ -646,17 +646,17 @@ export default function Home() {
               )}
 
               {activeCanvasTab === "code" && (
-                <div style={{ background: "#111", border: "1px solid var(--border-strong)", borderRadius: "14px", padding: "24px", textAlign: "left", font: "12px/1.7 var(--mono)", color: "#949494", minHeight: "380px", overflowY: "auto" }}>
+                <div style={{ background: "#0b1122", border: "1px solid var(--border-strong)", borderRadius: "14px", padding: "24px", textAlign: "left", font: "12px/1.7 var(--mono)", color: "#949494", minHeight: "380px", overflowY: "auto" }}>
                   <div style={{ color: "#555" }}>/* Aegis Wing Hardened Architecture &amp; Zero-Trust Authorization Model */</div>
-                  <div><span style={{ color: "#ff7b72" }}>export default async function</span> <span style={{ color: "#d2a8ff" }}>EnterpriseHandler</span>(req, res) &#123;</div>
+                  <div><span style={{ color: "#ff7b72" }}>export default async function</span> <span style={{ color: "#60a5fa" }}>EnterpriseHandler</span>(req, res) &#123;</div>
                   <div style={{ paddingLeft: "20px" }}>
-                    <span style={{ color: "#79c0ff" }}>const</span> authContext = <span style={{ color: "#ff7b72" }}>await</span> <span style={{ color: "#d2a8ff" }}>verifyCryptographicToken</span>(req.headers.authorization);
+                    <span style={{ color: "#79c0ff" }}>const</span> authContext = <span style={{ color: "#ff7b72" }}>await</span> <span style={{ color: "#60a5fa" }}>verifyCryptographicToken</span>(req.headers.authorization);
                   </div>
                   <div style={{ paddingLeft: "20px" }}>
                     <span style={{ color: "#ff7b72" }}>if</span> (!authContext.isValid || authContext.scope !== <span style={{ color: "#a5d6ff" }}>"tenant:write"</span>) &#123;
                   </div>
                   <div style={{ paddingLeft: "40px" }}>
-                    <span style={{ color: "#ff7b72" }}>throw new</span> <span style={{ color: "#d2a8ff" }}>BoundaryEnforcementError</span>(<span style={{ color: "#a5d6ff" }}>"OWASP-ASVS-AUTHN-VIOLATION"</span>);
+                    <span style={{ color: "#ff7b72" }}>throw new</span> <span style={{ color: "#60a5fa" }}>BoundaryEnforcementError</span>(<span style={{ color: "#a5d6ff" }}>"OWASP-ASVS-AUTHN-VIOLATION"</span>);
                   </div>
                   <div style={{ paddingLeft: "20px" }}>&#125;</div>
                   <div style={{ paddingLeft: "20px" }}>
@@ -678,7 +678,7 @@ export default function Home() {
           ===================================================================== */}
       <div className="snapshot-strip stage-focus-grid" aria-label="Engagement highlights">
         <div className="glossy-card snapshot-item shake-on-hover">
-          <div className="icon-3d-lime" aria-hidden="true">◎</div>
+          <div className="icon-3d-lime" aria-hidden="true">â—Ž</div>
           <div>
             <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
               Our Ideology
@@ -689,7 +689,7 @@ export default function Home() {
           </div>
         </div>
         <div className="glossy-card snapshot-item shake-on-hover">
-          <div className="icon-3d-cobalt" aria-hidden="true">🛡</div>
+          <div className="icon-3d-cobalt" aria-hidden="true">ðŸ›¡</div>
           <div>
             <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
               Global Standards
@@ -700,7 +700,7 @@ export default function Home() {
           </div>
         </div>
         <div className="glossy-card snapshot-item shake-on-hover">
-          <div className="icon-3d-lime" aria-hidden="true">✦</div>
+          <div className="icon-3d-lime" aria-hidden="true">âœ¦</div>
           <div>
             <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
               Direct Team Access
@@ -765,8 +765,8 @@ export default function Home() {
             </button>
           </div>
 
-          <Link href="/standards" className="bento-link" style={{ color: "#0070f3" }}>
-            View Complete Standards Dossier (15 Standards) →
+          <Link href="/standards" className="bento-link" style={{ color: "#3b82f6" }}>
+            View Complete Standards Dossier (15 Standards) â†’
           </Link>
         </div>
 
@@ -793,7 +793,7 @@ export default function Home() {
                   style={{ marginTop: 0 }}
                 >
                   <span>Spec</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">â†—</span>
                 </a>
               </div>
             </div>
@@ -825,12 +825,12 @@ export default function Home() {
           {/* Bento Card 1: VAPT & Offensive Security (PRIORITIZED #1) */}
           <div className="bento-card border-beam-box">
             <div>
-              <div className="bento-visual-preview" style={{ background: "rgba(255, 51, 68, 0.05)", borderColor: "rgba(255, 51, 68, 0.2)" }}>
+              <div className="bento-visual-preview" style={{ background: "rgba(37, 99, 235, 0.05)", borderColor: "rgba(37, 99, 235, 0.2)" }}>
                 <div style={{ font: "700 12px var(--mono)", color: "var(--accent-red)", marginBottom: "8px" }}>
-                  01 · OFFENSIVE SECURITY &amp; VAPT
+                  01 Â· OFFENSIVE SECURITY &amp; VAPT
                 </div>
                 <div style={{ fontSize: "18px", color: "#fff", fontWeight: 700, margin: "0 0 6px" }}>
-                  Web · Mobile · API · Cloud · Red Teaming
+                  Web Â· Mobile Â· API Â· Cloud Â· Red Teaming
                 </div>
                 <div style={{ fontSize: "12px", color: "#a1a1aa" }}>
                   Informed by OWASP WSTG, ASVS, MASTG, and CIS Benchmarks under strict Rules of Engagement.
@@ -841,8 +841,8 @@ export default function Home() {
                 Authorized black-box and grey-box security testing. We simulate real-world attack techniques to discover business logic flaws, privilege escalations, and sensitive data leakage before malicious actors strike.
               </p>
             </div>
-            <Link className="bento-link" href="/request-assessment?service=web_vapt" style={{ color: "#ff5566" }}>
-              Scope Offensive Assessment →
+            <Link className="bento-link" href="/request-assessment?service=web_vapt" style={{ color: "#60a5fa" }}>
+              Scope Offensive Assessment â†’
             </Link>
           </div>
 
@@ -850,11 +850,11 @@ export default function Home() {
           <div className="bento-card">
             <div>
               <div className="bento-visual-preview">
-                <div style={{ font: "700 12px var(--mono)", color: "#0070f3", marginBottom: "8px" }}>
-                  02 · SECURE WEB APPLICATIONS
+                <div style={{ font: "700 12px var(--mono)", color: "#3b82f6", marginBottom: "8px" }}>
+                  02 Â· SECURE WEB APPLICATIONS
                 </div>
                 <div style={{ fontSize: "18px", color: "#fff", fontWeight: 700, margin: "0 0 6px" }}>
-                  Next.js · React · Node.js · Cloud
+                  Next.js Â· React Â· Node.js Â· Cloud
                 </div>
                 <div style={{ fontSize: "12px", color: "#a1a1aa" }}>
                   Multi-tenant SaaS architectures, hardened APIs, and sub-millisecond edge database routing.
@@ -866,7 +866,7 @@ export default function Home() {
               </p>
             </div>
             <Link className="bento-link" href="/request-assessment?service=web_app_dev">
-              Scope Web App Project →
+              Scope Web App Project â†’
             </Link>
           </div>
 
@@ -874,11 +874,11 @@ export default function Home() {
           <div className="bento-card">
             <div>
               <div className="bento-visual-preview">
-                <div style={{ font: "700 12px var(--mono)", color: "#d2a8ff", marginBottom: "8px" }}>
-                  03 · MOBILE ENGINEERING
+                <div style={{ font: "700 12px var(--mono)", color: "#60a5fa", marginBottom: "8px" }}>
+                  03 Â· MOBILE ENGINEERING
                 </div>
                 <div style={{ fontSize: "18px", color: "#fff", fontWeight: 700, margin: "0 0 6px" }}>
-                  iOS · Android · React Native · Flutter
+                  iOS Â· Android Â· React Native Â· Flutter
                 </div>
                 <div style={{ fontSize: "12px", color: "#a1a1aa" }}>
                   Engineered with OWASP MASVS baseline controls, biometric authentication, and encrypted storage.
@@ -890,7 +890,7 @@ export default function Home() {
               </p>
             </div>
             <Link className="bento-link" href="/request-assessment?service=mobile_app_dev">
-              Build Mobile App →
+              Build Mobile App â†’
             </Link>
           </div>
 
@@ -898,11 +898,11 @@ export default function Home() {
           <div className="bento-card">
             <div>
               <div className="bento-visual-preview">
-                <div style={{ font: "700 12px var(--mono)", color: "#00e599", marginBottom: "8px" }}>
-                  04 · HIGH-PERFORMANCE WEBSITES
+                <div style={{ font: "700 12px var(--mono)", color: "#b8ff00", marginBottom: "8px" }}>
+                  04 Â· HIGH-PERFORMANCE WEBSITES
                 </div>
                 <div style={{ fontSize: "18px", color: "#fff", fontWeight: 700, margin: "0 0 6px" }}>
-                  Ultra-Fast · Fluid Motion · WCAG 2.2
+                  Ultra-Fast Â· Fluid Motion Â· WCAG 2.2
                 </div>
                 <div style={{ fontSize: "12px", color: "#a1a1aa" }}>
                   Commanding first impressions, responsive typography, and sub-second Time to First Byte.
@@ -914,7 +914,7 @@ export default function Home() {
               </p>
             </div>
             <Link className="bento-link" href="/request-assessment?service=website_dev">
-              Launch Brand Website →
+              Launch Brand Website â†’
             </Link>
           </div>
         </div>
@@ -937,7 +937,7 @@ export default function Home() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "20px", marginBottom: "20px", flexWrap: "wrap", gap: "16px" }}>
             <div>
               <span style={{ font: "600 11px var(--mono)", color: "var(--accent-red)", letterSpacing: "0.1em" }}>
-                SECURITY DESK · CISA KEV INTEL
+                SECURITY DESK Â· CISA KEV INTEL
               </span>
               <h3 style={{ margin: "4px 0 0", font: "700 22px var(--sans)", color: "#fff" }}>
                 Known Exploited Vulnerabilities Watch
@@ -950,7 +950,7 @@ export default function Home() {
                 placeholder="Filter by vendor, product, CVE..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                style={{ background: "#181818", border: "1px solid var(--border-strong)", borderRadius: "8px", padding: "8px 14px", color: "#fff", font: "12px var(--sans)", width: "240px" }}
+                style={{ background: "#0d152c", border: "1px solid var(--border-strong)", borderRadius: "8px", padding: "8px 14px", color: "#fff", font: "12px var(--sans)", width: "240px" }}
               />
               <button
                 type="button"
@@ -959,7 +959,7 @@ export default function Home() {
                 disabled={refreshing}
                 style={{ background: "#222", color: "#fff", borderColor: "var(--border-strong)", borderRadius: "8px" }}
               >
-                {refreshing ? "Refreshing…" : "Refresh ↻"}
+                {refreshing ? "Refreshingâ€¦" : "Refresh â†»"}
               </button>
             </div>
           </div>
@@ -975,12 +975,12 @@ export default function Home() {
                       rel="noopener noreferrer"
                       style={{ color: "var(--accent-red)", fontWeight: 700 }}
                     >
-                      {entry.cveID} ↗
+                      {entry.cveID} â†—
                     </a>
                     <span style={{ color: "var(--text-muted)" }}>Added {entry.dateAdded}</span>
                   </div>
                   <div style={{ font: "600 14px var(--sans)", color: "#fff", marginBottom: "4px" }}>
-                    {[entry.vendorProject, entry.product].filter(Boolean).join(" · ") || entry.vulnerabilityName}
+                    {[entry.vendorProject, entry.product].filter(Boolean).join(" Â· ") || entry.vulnerabilityName}
                   </div>
                   <p style={{ margin: 0, fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.5 }}>
                     {entry.shortDescription || "See CISA catalog for technical details."}
@@ -1035,13 +1035,13 @@ export default function Home() {
               onClick={copyEmail}
               style={{ padding: "8px 16px", fontSize: "11px" }}
             >
-              {copiedMail ? "✓ Copied to clipboard" : "Copy email address"}
+              {copiedMail ? "âœ“ Copied to clipboard" : "Copy email address"}
             </button>
           </div>
 
           <div style={{ marginTop: "32px" }}>
             <Link href="/request-assessment" className="bento-link" style={{ fontSize: "13px", color: "var(--accent-red)" }}>
-              Open Full Multi-Section Enterprise Scoping Portal →
+              Open Full Multi-Section Enterprise Scoping Portal â†’
             </Link>
           </div>
         </div>
@@ -1050,7 +1050,7 @@ export default function Home() {
         <div className="dark-form-card">
           {submittedRef ? (
             <div className="quick-scoping-success-view">
-              <div className="success-badge-circle pulse-confirm">✓</div>
+              <div className="success-badge-circle pulse-confirm">âœ“</div>
               <h3 style={{ font: "700 22px var(--sans)", color: "#fff", margin: "16px 0 8px" }}>
                 Engagement Scoping Inquiry Received
               </h3>
@@ -1082,7 +1082,7 @@ export default function Home() {
                 }}
                 style={{ padding: "10px 22px", fontSize: "13px" }}
               >
-                Submit Another Scoping Inquiry ↺
+                Submit Another Scoping Inquiry â†º
               </button>
             </div>
           ) : (
@@ -1117,7 +1117,7 @@ export default function Home() {
                       onChange={(e) => handleInputChange("name", e.target.value)}
                     />
                     {fieldErrors.name && (
-                      <span className="field-error-msg">⚠ {fieldErrors.name}</span>
+                      <span className="field-error-msg">âš  {fieldErrors.name}</span>
                     )}
                   </div>
 
@@ -1132,7 +1132,7 @@ export default function Home() {
                       onChange={(e) => handleInputChange("email", e.target.value)}
                     />
                     {fieldErrors.email && (
-                      <span className="field-error-msg">⚠ {fieldErrors.email}</span>
+                      <span className="field-error-msg">âš  {fieldErrors.email}</span>
                     )}
                   </div>
                 </div>
@@ -1148,7 +1148,7 @@ export default function Home() {
                       onChange={(e) => handleInputChange("company", e.target.value)}
                     />
                     {fieldErrors.company && (
-                      <span className="field-error-msg">⚠ {fieldErrors.company}</span>
+                      <span className="field-error-msg">âš  {fieldErrors.company}</span>
                     )}
                   </div>
 
@@ -1229,14 +1229,14 @@ export default function Home() {
                       id="consent"
                       checked={quickForm.consent}
                       onChange={(e) => handleInputChange("consent", e.target.checked)}
-                      style={{ marginTop: "3px", accentColor: "#0070f3" }}
+                      style={{ marginTop: "3px", accentColor: "#3b82f6" }}
                     />
                     <label htmlFor="consent" style={{ fontSize: "12px", color: "#888", lineHeight: 1.5 }}>
                       I acknowledge the <Link href="/privacy" style={{ color: "#fff", textDecoration: "underline" }}>Privacy Policy</Link> and understand that testing requires authorized scope and rules of engagement.
                     </label>
                   </div>
                   {fieldErrors.consent && (
-                    <span className="field-error-msg" style={{ marginLeft: "24px" }}>⚠ {fieldErrors.consent}</span>
+                    <span className="field-error-msg" style={{ marginLeft: "24px" }}>âš  {fieldErrors.consent}</span>
                   )}
                 </div>
 
@@ -1248,7 +1248,7 @@ export default function Home() {
                   disabled={sending}
                   style={{ width: "100%", padding: "15px", fontSize: "14px" }}
                 >
-                  {sending ? "Submitting Inquiry…" : "Submit Scoping Inquiry →"}
+                  {sending ? "Submitting Inquiryâ€¦" : "Submit Scoping Inquiry â†’"}
                 </button>
 
                 {formStatus.text && !submittedRef && (
@@ -1258,9 +1258,9 @@ export default function Home() {
                       padding: "12px",
                       borderRadius: "8px",
                       fontSize: "12px",
-                      background: formStatus.type === "error" ? "rgba(255, 51, 68, 0.15)" : "rgba(0, 229, 153, 0.15)",
-                      color: formStatus.type === "error" ? "#ff5566" : "#00e599",
-                      border: `1px solid ${formStatus.type === "error" ? "rgba(255, 51, 68, 0.3)" : "rgba(0, 229, 153, 0.3)"}`,
+                      background: formStatus.type === "error" ? "rgba(37, 99, 235, 0.15)" : "rgba(184, 255, 0, 0.15)",
+                      color: formStatus.type === "error" ? "#60a5fa" : "#b8ff00",
+                      border: `1px solid ${formStatus.type === "error" ? "rgba(37, 99, 235, 0.3)" : "rgba(184, 255, 0, 0.3)"}`,
                     }}
                   >
                     {formStatus.text}
