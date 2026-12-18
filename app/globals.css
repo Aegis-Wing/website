@@ -3410,3 +3410,130 @@ samp {
 .radar-sweep-bar {
   display: none !important;
 }
+
+
+/* ==========================================================================
+   LIQUID GLOSSY MIXED COBALT + LIME TYPOGRAPHY & PUFFED 3D ALIVE MOTION
+   ========================================================================== */
+
+@keyframes aegis-gloss-text-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes aegis-3d-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes aegis-btn-sheen {
+  0% { left: -120%; }
+  28% { left: 140%; }
+  100% { left: 140%; }
+}
+
+/* Shiny, glossy mixed gradient text (Lightning Cobalt + Acid Lime) */
+.text-cobalt,
+.text-lime,
+.text-lime-cobalt,
+.text-cobalt-lime {
+  background-size: 220% 220% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  animation: aegis-gloss-text-flow 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 2px 10px rgba(59, 130, 246, 0.25)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.16));
+}
+
+.text-cobalt {
+  background-image: linear-gradient(120deg, #3b82f6 0%, #60a5fa 32%, #ffffff 48%, #b8ff00 72%, #2563eb 100%) !important;
+}
+
+.text-lime {
+  background-image: linear-gradient(120deg, #b8ff00 0%, #eeff99 35%, #ffffff 50%, #38bdf8 74%, #a8f500 100%) !important;
+}
+
+.text-lime-cobalt {
+  background-image: linear-gradient(120deg, #c8ff00 0%, #ffffff 28%, #38bdf8 54%, #2563eb 78%, #b8ff00 100%) !important;
+}
+
+.text-cobalt-lime {
+  background-image: linear-gradient(120deg, #2563eb 0%, #60a5fa 26%, #ffffff 48%, #c8ff00 74%, #3b82f6 100%) !important;
+}
+
+/* Extra puffed-up, shiny 3D squircles & spheres with gentle alive float */
+.icon-3d-lime,
+.icon-3d-cobalt {
+  animation: aegis-3d-float 4.2s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sphere-3d-cobalt,
+.sphere-3d-lime {
+  animation: aegis-3d-float 4.6s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.deck-process-step:nth-child(2) .sphere-3d-lime,
+.snapshot-item:nth-child(2) .icon-3d-cobalt {
+  animation-delay: 0.6s;
+}
+
+.deck-process-step:nth-child(3) .sphere-3d-cobalt,
+.snapshot-item:nth-child(3) .icon-3d-lime {
+  animation-delay: 1.2s;
+}
+
+.deck-process-step:nth-child(4) .sphere-3d-lime {
+  animation-delay: 1.8s;
+}
+
+/* Glossy sheen sweep across 3D CTA buttons */
+.btn-3d-lime::after,
+.btn-3d-cobalt::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: aegis-btn-sheen 4.8s ease-in-out infinite;
+}
+
+.btn-3d-cobalt::after {
+  animation-delay: 1.4s;
+}
+
+/* Deeper puffed 3D bevel on cards */
+.glossy-card {
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(37, 99, 235, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 10px rgba(37, 99, 235, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-cobalt,
+  .text-lime,
+  .text-lime-cobalt,
+  .text-cobalt-lime,
+  .icon-3d-lime,
+  .icon-3d-cobalt,
+  .sphere-3d-cobalt,
+  .sphere-3d-lime,
+  .btn-3d-lime::after,
+  .btn-3d-cobalt::after {
+    animation: none !important;
+  }
+}
