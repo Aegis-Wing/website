@@ -67,9 +67,9 @@ export default function StandardsAndMethodologiesPage() {
           <span>STANDARDS & METHODOLOGIES</span>
         </div>
 
-        <h1 className="standards-hero-title">
+        <h1 className="standards-hero-title mask-reveal">
           Security Built on <br />
-          <span className="gradient-text">Recognized Standards.</span>
+          <span className="text-lime-cobalt">Recognized Standards.</span>
         </h1>
 
         <p className="standards-hero-lede">

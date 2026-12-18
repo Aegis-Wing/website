@@ -339,7 +339,7 @@ export default function Home() {
           </span>
         </div>
 
-        <h1 className="hero-title" style={{ letterSpacing: "-0.03em" }}>
+        <h1 className="hero-title mask-reveal" style={{ letterSpacing: "-0.03em" }}>
           <span>Built by the </span>
           <span className="text-cobalt">Next Gen.</span>
           <br />
@@ -347,7 +347,7 @@ export default function Home() {
           <span className="text-lime">Reputation.</span>
         </h1>
 
-        <p className="hero-subtitle" style={{ color: "#b6c2dc" }}>
+        <p className="hero-subtitle mask-reveal mask-reveal-delay-1" style={{ color: "#b6c2dc" }}>
           Manual-precision VAPT for Web, API, Mobile, Cloud, and Source Code - backed by full-stack engineering. Proof over promises. Zero shortcuts. Every engagement defines our name.
         </p>
 
@@ -391,18 +391,36 @@ export default function Home() {
               </span>
             </div>
 
-            {/* Target Selectors */}
+            {/* Target Selectors with Shared-Element Gliding Highlight */}
             <div className="threat-selector-chips">
-              {threatTargets.map((target) => (
-                <button
-                  type="button"
-                  key={target.id}
-                  className={`threat-chip-btn ${selectedTarget.id === target.id ? "active" : ""}`}
-                  onClick={() => handleTargetChange(target)}
-                >
-                  <span>{target.title}</span>
-                </button>
-              ))}
+              {threatTargets.map((target) => {
+                const isSelected = selectedTarget.id === target.id;
+                return (
+                  <button
+                    type="button"
+                    key={target.id}
+                    className={`threat-chip-btn ${isSelected ? "active" : ""}`}
+                    onClick={() => handleTargetChange(target)}
+                    style={{ position: "relative", overflow: "hidden", minHeight: "44px" }}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="activeTargetPill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          borderRadius: "inherit",
+                          background: "linear-gradient(135deg, rgba(37, 99, 235, 0.34) 0%, rgba(184, 255, 0, 0.16) 100%)",
+                          border: "1px solid rgba(184, 255, 0, 0.55)",
+                          zIndex: 0,
+                        }}
+                      />
+                    )}
+                    <span style={{ position: "relative", zIndex: 1 }}>{target.title}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Live Technical Parameters Display */}
@@ -629,7 +647,7 @@ export default function Home() {
       {/* =====================================================================
           ENGAGEMENT SNAPSHOT STRIP (3D GLOSSY SQUIRCLES)
           ===================================================================== */}
-      <div className="snapshot-strip" aria-label="Engagement highlights">
+      <div className="snapshot-strip stage-focus-grid" aria-label="Engagement highlights">
         <div className="glossy-card snapshot-item shake-on-hover">
           <div className="icon-3d-lime" aria-hidden="true">◎</div>
           <div>
@@ -1003,14 +1021,14 @@ export default function Home() {
         <div className="dark-form-card">
           {submittedRef ? (
             <div className="quick-scoping-success-view">
-              <div className="success-badge-circle">✓</div>
+              <div className="success-badge-circle pulse-confirm">✓</div>
               <h3 style={{ font: "700 22px var(--sans)", color: "#fff", margin: "16px 0 8px" }}>
                 Engagement Scoping Inquiry Received
               </h3>
               <p style={{ fontSize: "14px", color: "var(--text-secondary)", lineHeight: 1.6, margin: "0 0 16px" }}>
                 Thank you, <strong style={{ color: "#fff" }}>{submittedDetails?.name}</strong>. Your scoping inquiry for <strong style={{ color: "#fff" }}>{submittedDetails?.company}</strong> has been logged.
               </p>
-              <div className="reference-pill-code">
+              <div className="reference-pill-code pulse-confirm">
                 {submittedRef}
               </div>
               <p style={{ fontSize: "12px", color: "var(--text-muted)", lineHeight: 1.6, margin: "16px 0 24px" }}>
@@ -1223,7 +1241,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="deck-process-grid">
+        <div className="deck-process-grid stage-focus-grid">
           {[
             { num: "01", title: "Realistic Scoping", desc: "Signed Rules of Engagement with clear scope and honest timelines.", variant: "cobalt" },
             { num: "02", title: "Manual Testing", desc: "OWASP, NIST, and CIS-aligned verification over scanner dumps.", variant: "lime" },

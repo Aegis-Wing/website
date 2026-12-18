@@ -3175,3 +3175,122 @@ textarea:focus-visible {
   outline: 2px solid #b8ff00;
   outline-offset: 2px;
 }
+
+
+/* ==========================================================================
+   MOTION CRAFT & UX LAWS (DOHERTY, FITTS, HICK, PULSE, MASK, STAGE FOCUS)
+   ========================================================================== */
+
+/* 1. Pulse to Confirm */
+@keyframes aegis-pulse-confirm {
+  0% {
+    box-shadow: 0 0 0 0 rgba(184, 255, 0, 0.7), 0 8px 24px rgba(184, 255, 0, 0.28);
+    transform: scale(1);
+  }
+  45% {
+    box-shadow: 0 0 0 12px rgba(184, 255, 0, 0), 0 12px 30px rgba(184, 255, 0, 0.36);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(184, 255, 0, 0), 0 8px 24px rgba(184, 255, 0, 0.28);
+    transform: scale(1);
+  }
+}
+
+.pulse-confirm {
+  animation: aegis-pulse-confirm 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 5. Reveal with Masks */
+@keyframes aegis-mask-reveal-up {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(18px);
+    opacity: 0.2;
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.mask-reveal {
+  animation: aegis-mask-reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mask-reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.mask-reveal-delay-2 {
+  animation-delay: 0.2s;
+}
+
+/* 6. Stage the Focus (Sibling Recession on Hover) */
+.stage-focus-grid:hover > .glossy-card:not(:hover) {
+  opacity: 0.68;
+  transform: scale(0.99);
+}
+
+.stage-focus-grid > .glossy-card {
+  transition:
+    opacity 0.24s ease,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* Focus rim for active Quick Scoping Form card */
+.dark-form-card:focus-within {
+  border-color: rgba(184, 255, 0, 0.5) !important;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(184, 255, 0, 0.24),
+    0 0 38px rgba(37, 99, 235, 0.24) !important;
+}
+
+/* 7. Fitts's Law: Minimum 44px comfortable tap targets */
+.btn-3d-lime,
+.btn-3d-cobalt,
+.btn-3d-glass,
+.header-cta,
+.mobile-menu-toggle,
+.wizard-step-pill {
+  min-height: 44px;
+}
+
+.header-mail-link {
+  min-height: 40px;
+}
+
+/* 9. Doherty Threshold: Crisp instant shimmer skeleton */
+@keyframes aegis-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(16, 26, 54, 0.65) 25%,
+    rgba(59, 130, 246, 0.22) 50%,
+    rgba(16, 26, 54, 0.65) 75%
+  );
+  background-size: 200% 100%;
+  animation: aegis-shimmer 1.3s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+/* Reduced motion guard */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-confirm,
+  .mask-reveal,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+  .stage-focus-grid:hover > .glossy-card:not(:hover) {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -90,14 +90,19 @@ export default function SiteHeader({ visible = true }) {
         <div className="header-actions">
           <button
             type="button"
-            className="header-mail-link"
+            className={`header-mail-link ${copiedMail ? "pulse-confirm" : ""}`}
             onClick={copyEmail}
             title="Click to copy contact@aegiswing.com"
+            style={
+              copiedMail
+                ? { borderColor: "#b8ff00", color: "#b8ff00", background: "rgba(184, 255, 0, 0.14)" }
+                : undefined
+            }
           >
-            <span>✉</span>
+            <span>{copiedMail ? "✓" : "✉"}</span>
             <span>{copiedMail ? "Copied!" : "contact@aegiswing.com"}</span>
           </button>
-          <Link className="header-cta" href="/request-assessment?service=web_vapt">
+          <Link className="header-cta" href="/request-assessment?service=web_vapt" prefetch>
             Request Scope →
           </Link>
         </div>

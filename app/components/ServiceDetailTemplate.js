@@ -58,6 +58,7 @@ export default function ServiceDetailTemplate({
         </div>
 
         <h1
+          className="mask-reveal"
           style={{
             fontSize: "clamp(38px, 5.2vw, 64px)",
             fontWeight: 800,
@@ -72,6 +73,7 @@ export default function ServiceDetailTemplate({
         </h1>
 
         <p
+          className="mask-reveal mask-reveal-delay-1"
           style={{
             fontSize: "clamp(16px, 1.5vw, 19px)",
             lineHeight: 1.65,
