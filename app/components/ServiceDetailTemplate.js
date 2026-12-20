@@ -2,6 +2,7 @@ import Link from "next/link";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import JsonLd from "./JsonLd";
+import { IconShield } from "./Icons";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://aegiswing.com";
 
@@ -42,8 +43,8 @@ export default function ServiceDetailTemplate({
 
       <section className="service-hero">
         <div style={{ display: "flex", alignItems: "center", gap: "18px", marginBottom: "22px", flexWrap: "wrap" }}>
-          <div className={iconVariant === "lime" ? "icon-3d-lime shake-on-hover" : "icon-3d-cobalt shake-on-hover"}>
-            <span aria-hidden="true">{icon}</span>
+          <div className={iconVariant === "lime" ? "icon-3d-lime" : "icon-3d-cobalt"}>
+            <IconShield size={20} />
           </div>
           <span
             style={{

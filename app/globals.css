@@ -3537,3 +3537,296 @@ samp {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   ENTERPRISE CYBERSECURITY THEME (RESTRAINED, FLAT, AUTHORITATIVE)
+   Replaces glossy 3D shapes, floating/shaking motion, rainbow gradients & glow.
+   ========================================================================== */
+
+:root {
+  --bg-base: #090b10;
+  --bg-deep: #06080c;
+  --bg-card: #0f131b;
+  --bg-card-hover: #141a25;
+  --bg-elevated: #141923;
+  --text-primary: #f8fafc;
+  --text-secondary: #9aa4b2;
+  --text-muted: #647084;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --border-hover: rgba(148, 163, 184, 0.34);
+  --accent: #3b82f6;
+  --accent-blue: #2563eb;
+  --accent-lime: #a3e635;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.11) 0%, transparent 65%),
+    #090b10 !important;
+  color: #f8fafc !important;
+}
+
+/* Subtle static architectural background grid */
+.cyber-grid-mesh {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  opacity: 0.45 !important;
+}
+
+.hero-glow {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 62%) !important;
+}
+
+/* Calm solid typography - no liquid rainbow gradients */
+.text-cobalt,
+.text-lime,
+.text-lime-cobalt,
+.text-cobalt-lime,
+.gradient-text {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+.text-cobalt,
+.text-cobalt-lime {
+  color: #60a5fa !important;
+}
+
+.text-lime,
+.text-lime-cobalt {
+  color: #f8fafc !important;
+}
+
+/* Flat, sharp enterprise icon boxes & step numbers (no 3D float/shake) */
+.icon-3d-lime,
+.icon-3d-cobalt {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  background: #141a25 !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  box-shadow: none !important;
+  animation: none !important;
+  color: #60a5fa !important;
+}
+
+.icon-3d-lime {
+  color: #a3e635 !important;
+}
+
+.icon-3d-lime::after,
+.icon-3d-cobalt::after,
+.sphere-3d-cobalt::after,
+.sphere-3d-lime::after {
+  display: none !important;
+}
+
+.sphere-3d-cobalt,
+.sphere-3d-lime {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 8px !important;
+  background: #141a25 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  box-shadow: none !important;
+  animation: none !important;
+  color: #e2e8f0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.shake-on-hover:hover .icon-3d-lime,
+.shake-on-hover:hover .icon-3d-cobalt,
+.shake-on-hover:hover .sphere-3d-cobalt,
+.shake-on-hover:hover .sphere-3d-lime,
+.icon-3d-lime:hover,
+.icon-3d-cobalt:hover,
+.sphere-3d-cobalt:hover,
+.sphere-3d-lime:hover {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Clean architectural cards (zero glossy sheen sweep, zero 3D bottom lip) */
+.glossy-card,
+.threat-config-card,
+.dark-form-card,
+.bento-card,
+.canvas-shell,
+.framework-card,
+.mapping-table-wrapper,
+.pillar-card,
+.governance-card,
+.faq-item {
+  background: #0f131b !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.glossy-card::before,
+.border-beam-box::before,
+.border-beam-box::after {
+  display: none !important;
+}
+
+.glossy-card:hover {
+  transform: none !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  background: #121722 !important;
+  box-shadow: none !important;
+}
+
+/* Understated, authoritative enterprise buttons (no neon, no 3D lip, no sheen) */
+.btn-3d-lime,
+.header-cta {
+  background: #f8fafc !important;
+  color: #090b10 !important;
+  border: 1px solid #f8fafc !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.btn-3d-lime:hover,
+.header-cta:hover {
+  background: #e2e8f0 !important;
+  border-color: #e2e8f0 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-3d-cobalt {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #2563eb !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+.btn-3d-cobalt:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-3d-glass {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+.btn-3d-glass:hover {
+  background: rgba(148, 163, 184, 0.08) !important;
+  border-color: rgba(148, 163, 184, 0.4) !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+.btn-3d-lime::after,
+.btn-3d-cobalt::after {
+  display: none !important;
+}
+
+.site-header {
+  background: rgba(9, 11, 16, 0.88) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+  box-shadow: none !important;
+}
+
+.header-mail-link {
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  color: #cbd5e1 !important;
+}
+
+.header-mail-link:hover {
+  background: rgba(148, 163, 184, 0.08) !important;
+  border-color: rgba(148, 163, 184, 0.36) !important;
+  color: #ffffff !important;
+}
+
+.threat-config-title {
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.1em !important;
+}
+
+.threat-chip-btn {
+  border-radius: 8px !important;
+  background: #0b0e14 !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+
+.threat-chip-btn.active {
+  background: rgba(37, 99, 235, 0.14) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+  color: #ffffff !important;
+}
+
+.threat-details-grid {
+  border-radius: 10px !important;
+  background: #090b10 !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+}
+
+.dark-form-card:focus-within {
+  border-color: rgba(59, 130, 246, 0.5) !important;
+  box-shadow: none !important;
+}
+
+.watermark-logo-image {
+  opacity: 0.018 !important;
+  filter: grayscale(100%) !important;
+}
+
+.stage-focus-grid:hover > .glossy-card:not(:hover) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.hero-pill-badge {
+  border-radius: 6px !important;
+  background: #0f131b !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+.hero-pill-dot {
+  box-shadow: none !important;
+  background: #a3e635 !important;
+}
+
+.wizard-step-pill {
+  border-radius: 10px !important;
+  background: #0f131b !important;
+}
+
+.wizard-step-pill.active {
+  background: rgba(37, 99, 235, 0.12) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+  box-shadow: none !important;
+}
+
+.wizard-step-pill.active .wizard-step-num {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.pulse-confirm {
+  animation: none !important;
+}

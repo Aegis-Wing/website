@@ -7,7 +7,7 @@ import { CORE_FRAMEWORKS } from "./lib/standards-data";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import TurnstileWidget from "./components/TurnstileWidget";
-import AmbientElectricCanvas from "./components/AmbientElectricCanvas";
+import { IconTarget, IconShield, IconUsers } from "./components/Icons";
 
 const threatTargets = [
   {
@@ -330,10 +330,9 @@ export default function Home() {
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Subtle Randomized Electrical Arcs (Cobalt & Acid Lime) */}
+        {/* Subtle static architectural dot grid */}
         <div className="cyber-lines-overlay" aria-hidden="true">
           <div className="cyber-grid-mesh" />
-          <AmbientElectricCanvas />
         </div>
 
         <div className="hero-glow" aria-hidden="true" />
@@ -402,7 +401,7 @@ export default function Home() {
           <div className="threat-config-card border-beam-box">
             <div className="threat-config-header">
               <span className="threat-config-title">
-                <span>⚡</span> ACTIVE ATTACK SURFACE CONFIGURATOR
+                ACTIVE ATTACK SURFACE CONFIGURATOR
               </span>
               <span style={{ fontSize: "11px", fontFamily: "var(--mono)", color: "var(--text-muted)" }}>
                 SELECT TARGET ESTATE TO INSPECT METHODOLOGY
@@ -673,36 +672,36 @@ export default function Home() {
       {/* =====================================================================
           ENGAGEMENT SNAPSHOT STRIP (3D GLOSSY SQUIRCLES)
           ===================================================================== */}
-      <div className="snapshot-strip stage-focus-grid" aria-label="Engagement highlights">
-        <div className="glossy-card snapshot-item shake-on-hover">
-          <div className="icon-3d-lime" aria-hidden="true">◎</div>
+      <div className="snapshot-strip" aria-label="Engagement highlights">
+        <div className="glossy-card snapshot-item">
+          <div className="icon-3d-lime"><IconTarget size={19} /></div>
           <div>
-            <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
+            <div style={{ font: "700 15px/1.2 var(--sans)", color: "#f8fafc", marginBottom: "4px" }}>
               Our Ideology
             </div>
-            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.4 }}>
+            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.45 }}>
               Proof over promises. Zero shortcuts. Manual precision over scanner dumps.
             </div>
           </div>
         </div>
-        <div className="glossy-card snapshot-item shake-on-hover">
-          <div className="icon-3d-cobalt" aria-hidden="true">🛡</div>
+        <div className="glossy-card snapshot-item">
+          <div className="icon-3d-cobalt"><IconShield size={19} /></div>
           <div>
-            <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
+            <div style={{ font: "700 15px/1.2 var(--sans)", color: "#f8fafc", marginBottom: "4px" }}>
               Global Standards
             </div>
-            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.4 }}>
+            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.45 }}>
               OWASP, NIST SP 800-115, MASVS, and CIS-informed testing under signed RoE.
             </div>
           </div>
         </div>
-        <div className="glossy-card snapshot-item shake-on-hover">
-          <div className="icon-3d-lime" aria-hidden="true">✦</div>
+        <div className="glossy-card snapshot-item">
+          <div className="icon-3d-lime"><IconUsers size={19} /></div>
           <div>
-            <div style={{ font: "800 15px/1.2 var(--sans)", color: "#ffffff", marginBottom: "4px" }}>
+            <div style={{ font: "700 15px/1.2 var(--sans)", color: "#f8fafc", marginBottom: "4px" }}>
               Direct Team Access
             </div>
-            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.4 }}>
+            <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: 1.45 }}>
               Work directly with our Chennai team: contact@aegiswing.com
             </div>
           </div>
@@ -1168,48 +1167,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "16px" }}>
-                  <div>
-                    <label style={{ display: "block", fontSize: "12px", color: "#888", marginBottom: "6px" }}>Target Timeline</label>
-                    <select
-                      className="dark-select"
-                      value={quickForm.timeline}
-                      onChange={(e) => handleInputChange("timeline", e.target.value)}
-                    >
-                      <option value="asap">Immediate (As soon as possible)</option>
-                      <option value="within_2_4_weeks">Within 2-4 weeks</option>
-                      <option value="within_1_3_months">This Quarter (1-3 months)</option>
-                      <option value="planning">Planning / Budgeting stage</option>
-                    </select>
-                  </div>
-
-                  <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: "8px" }}>
-                    <label
-                      htmlFor="quick_nda"
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "10px",
-                        fontSize: "12px",
-                        color: "#cbd5e1",
-                        cursor: "pointer",
-                        minHeight: "36px",
-                      }}
-                    >
-                      <input
-                        type="checkbox"
-                        id="quick_nda"
-                        checked={quickForm.nda_required}
-                        onChange={(e) => handleInputChange("nda_required", e.target.checked)}
-                        style={{ accentColor: "#b8ff00", width: "16px", height: "16px" }}
-                      />
-                      <span>Require Mutual NDA before kickoff</span>
-                    </label>
-                  </div>
-                </div>
-
                 <div style={{ marginBottom: "20px" }}>
-                  <label style={{ display: "block", fontSize: "12px", color: "#888", marginBottom: "6px" }}>Target Objectives / Scope Details</label>
+                  <label style={{ display: "block", fontSize: "12px", color: "#94a3b8", marginBottom: "6px" }}>Brief Message (Optional)</label>
                   <textarea
                     className="dark-textarea"
                     rows={3}

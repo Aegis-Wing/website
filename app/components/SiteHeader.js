@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { IconMail, IconCheck, IconMenu, IconClose } from "./Icons";
 
 const NAV_ITEMS = [
   { href: "/services/web-vapt", label: "Services" },
@@ -110,7 +111,9 @@ export default function SiteHeader({ visible = true }) {
                 : undefined
             }
           >
-            <span>{copiedMail ? "✓" : "✉"}</span>
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
+              {copiedMail ? <IconCheck size={14} /> : <IconMail size={14} />}
+            </span>
             <span>{copiedMail ? "Copied!" : "contact@aegiswing.com"}</span>
           </button>
           <Link className="header-cta" href="/request-assessment?service=web_vapt" prefetch>
@@ -125,7 +128,7 @@ export default function SiteHeader({ visible = true }) {
           aria-expanded={drawerOpen}
           onClick={() => setDrawerOpen((prev) => !prev)}
         >
-          {drawerOpen ? "✕" : "☰"}
+          {drawerOpen ? <IconClose size={18} /> : <IconMenu size={18} />}
         </button>
       </header>
 
@@ -146,7 +149,7 @@ export default function SiteHeader({ visible = true }) {
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close navigation menu"
               >
-                ✕
+                <IconClose size={18} />
               </button>
             </div>
 
