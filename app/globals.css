@@ -3830,3 +3830,325 @@ body {
 .pulse-confirm {
   animation: none !important;
 }
+
+
+/* ==========================================================================
+   BIG-4 EXECUTIVE ENTERPRISE DESIGN SYSTEM (DELOITTE / TRAIL OF BITS INSPIRED)
+   Pure Black (#050608 / #000000) · Crisp White (#f5f7fa) · Hairline Slate Rules
+   Single restrained accent: Steel Cobalt (#3b82f6)
+   ========================================================================== */
+
+:root {
+  --bg-base: #050608;
+  --bg-card: #0b0d12;
+  --bg-card-hover: #10141c;
+  --text-primary: #f5f7fa;
+  --text-secondary: #9aa3b2;
+  --text-muted: #687385;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --accent-steel: #3b82f6;
+}
+
+body {
+  background: #050608 !important;
+  color: #f5f7fa !important;
+}
+
+/* Remove dot grid & glows for calm editorial authority */
+.cyber-grid-mesh,
+.hero-glow,
+.watermark-logo-image {
+  opacity: 0.015 !important;
+}
+
+.cyber-grid-mesh {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) !important;
+  background-size: 72px 72px !important;
+  opacity: 0.35 !important;
+}
+
+.hero-glow {
+  display: none !important;
+}
+
+/* Calm solid executive accent */
+.text-cobalt,
+.text-cobalt-lime {
+  color: #f5f7fa !important;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.7);
+  padding-bottom: 2px;
+}
+
+.text-lime,
+.text-lime-cobalt {
+  color: #f5f7fa !important;
+}
+
+/* Executive Practice & Methodology Explorer (Left Rail + Dossier Panel) */
+.practice-explorer {
+  max-width: 1180px;
+  margin: 0 auto 88px;
+  padding: 0 24px;
+}
+
+.practice-explorer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.practice-explorer-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #60a5fa;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.practice-explorer-title {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #f5f7fa;
+  margin: 0;
+}
+
+.practice-explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.practice-rail {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.practice-rail-item {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 14px 18px 18px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 2px solid transparent;
+  color: #8f99aa;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.practice-rail-item:hover {
+  color: #f5f7fa;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.practice-rail-item.active {
+  color: #ffffff;
+  background: rgba(59, 130, 246, 0.07);
+  border-left-color: #3b82f6;
+}
+
+.practice-rail-num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.practice-rail-item.active .practice-rail-num {
+  color: #60a5fa;
+}
+
+.practice-rail-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.practice-dossier {
+  background: #0a0c10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 36px 40px;
+}
+
+.practice-dossier-meta-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 24px 0 28px;
+}
+
+.practice-meta-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6e7889;
+  margin-bottom: 8px;
+}
+
+.practice-meta-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: #f5f7fa;
+  line-height: 1.5;
+}
+
+.practice-meta-sub {
+  display: block;
+  font-size: 12px;
+  color: #8f99aa;
+  margin-top: 4px;
+}
+
+@media (max-width: 920px) {
+  .practice-explorer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .practice-dossier {
+    padding: 28px 24px;
+  }
+  .practice-dossier-meta-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Deloitte-Inspired "Let's connect" Executive Footer */
+.deloitte-footer {
+  width: 100%;
+  background: #000000;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 72px max(24px, calc((100vw - 1180px) / 2)) 48px;
+}
+
+.deloitte-footer-heading {
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 40px;
+  line-height: 1.1;
+}
+
+.deloitte-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) minmax(160px, 1fr) minmax(160px, 1fr) minmax(200px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.deloitte-primary-links {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.deloitte-primary-links a {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 300;
+  color: #e5e7eb;
+  letter-spacing: -0.015em;
+  transition: color 0.18s ease, transform 0.18s ease;
+  width: fit-content;
+}
+
+.deloitte-primary-links a:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.deloitte-col-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+
+.deloitte-sub-links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.deloitte-sub-links a {
+  font-size: 14px;
+  font-weight: 400;
+  color: #cbd5e1;
+  transition: color 0.18s ease;
+  width: fit-content;
+}
+
+.deloitte-sub-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.deloitte-footer-bottom {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.deloitte-socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.deloitte-socials a {
+  color: #e5e7eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  transition: color 0.18s ease, opacity 0.18s ease;
+  opacity: 0.85;
+}
+
+.deloitte-socials a:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .deloitte-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .deloitte-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

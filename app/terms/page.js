@@ -43,7 +43,7 @@ export default function TermsPage() {
             </p>
           </div>
 
-          <div className="glossy-card" style={{ padding: "28px" }}>
+          <div className="glossy-card" id="disclosure" style={{ padding: "28px" }}>
             <h2 style={{ fontSize: "19px", fontWeight: 700, color: "#fff", margin: "0 0 10px" }}>
               3. Responsible Vulnerability Disclosure
             </h2>
