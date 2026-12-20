@@ -177,8 +177,12 @@ export async function POST(request) {
     const crmResult = await dispatchToCRM(inquiryRecord);
     inquiryRecord.crm_sync = crmResult;
 
-    // 11. Persist Submission (including email_delivery and crm_sync statuses)
-    await saveInquiry(inquiryRecord);
+    // 11. Persist Submission (non-fatal on ephemeral serverless filesystems)
+    try {
+      await saveInquiry(inquiryRecord);
+    } catch (storeErr) {
+      console.warn("[STORAGE WARN] Could not persist inquiry to disk:", storeErr.message);
+    }
 
     // 12. Durable acceptance response
     return NextResponse.json(

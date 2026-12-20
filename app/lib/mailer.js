@@ -2,7 +2,22 @@ import nodemailer from "nodemailer";
 import fs from "fs";
 import path from "path";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+function resolveOutboxDir() {
+  const localDir = path.join(process.cwd(), "data");
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, { recursive: true });
+    }
+    const probe = path.join(localDir, ".write-test");
+    fs.writeFileSync(probe, "1", "utf8");
+    fs.unlinkSync(probe);
+    return localDir;
+  } catch {
+    return path.join("/tmp", "aegis-data");
+  }
+}
+
+const DATA_DIR = resolveOutboxDir();
 const OUTBOX_FILE = path.join(DATA_DIR, "outbox.json");
 
 function ensureOutboxFile() {
