@@ -390,6 +390,68 @@ export async function dispatchInquiryEmail(inquiry) {
   const emailHtml = buildExecutiveEmailHtml(inquiry);
   const emailText = buildExecutiveEmailText(inquiry);
 
+  // Preferred reliable serverless transport: Resend HTTPS API (if RESEND_API_KEY is configured)
+  const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
+  const resendFrom = (process.env.RESEND_FROM_EMAIL || "Aegis Wing Scoping <onboarding@resend.dev>").trim();
+  if (resendApiKey) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [recipient],
+          reply_to: contact.business_email || undefined,
+          subject: emailSubject,
+          html: emailHtml,
+          text: emailText,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.message || `Resend HTTP ${res.status}`);
+      }
+      recordOutboxEmail({
+        reference: inquiry.reference,
+        timestamp: new Date().toISOString(),
+        recipient,
+        subject: emailSubject,
+        status: "DELIVERED",
+        messageId: data.id,
+        provider: "RESEND",
+      });
+      console.log(`[MAILER SUCCESS] Inquiry ${inquiry.reference} delivered via Resend to ${recipient}. ID: ${data.id}`);
+      return {
+        success: true,
+        delivered: true,
+        mode: "LIVE_RESEND",
+        recipient,
+        messageId: data.id,
+      };
+    } catch (resendErr) {
+      console.error(`[MAILER ERROR] Resend API failed for ${recipient}:`, resendErr.message);
+      recordOutboxEmail({
+        reference: inquiry.reference,
+        timestamp: new Date().toISOString(),
+        recipient,
+        subject: emailSubject,
+        status: "FAILED",
+        provider: "RESEND",
+        error: resendErr.message,
+      });
+      return {
+        success: false,
+        delivered: false,
+        mode: "LIVE_RESEND_FAILED",
+        recipient,
+        error: resendErr.message,
+      };
+    }
+  }
+
   // If no password configured yet, log safely to outbox.json and console (safe development mode)
   if (!pass) {
     const fallbackEntry = {
