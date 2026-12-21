@@ -191,6 +191,7 @@ export async function POST(request) {
         reference,
         message: "Your inquiry has been received.",
         email_delivered: Boolean(emailResult?.delivered),
+        email_mode: emailResult?.mode || "UNKNOWN",
       },
       { status: 201 }
     );

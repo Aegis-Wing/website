@@ -379,12 +379,12 @@ export async function dispatchInquiryEmail(inquiry) {
   const serviceName = formatServiceName(assessment.service);
   const companyName = contact.company_name || "New Client";
 
-  const host = process.env.TITAN_SMTP_HOST || process.env.SMTP_HOST || "smtp.titan.email";
-  const port = Number(process.env.TITAN_SMTP_PORT || process.env.SMTP_PORT || 465);
+  const host = (process.env.TITAN_SMTP_HOST || process.env.SMTP_HOST || "smtp.titan.email").trim();
+  const port = Number((process.env.TITAN_SMTP_PORT || process.env.SMTP_PORT || "465").toString().trim());
   const secure = port === 465;
-  const user = process.env.TITAN_SMTP_USER || process.env.SMTP_USER || "contact@aegiswing.com";
-  const pass = process.env.TITAN_SMTP_PASSWORD || process.env.SMTP_PASS || "";
-  const recipient = process.env.NOTIFY_EMAIL || "contact@aegiswing.com";
+  const user = (process.env.TITAN_SMTP_USER || process.env.SMTP_USER || "contact@aegiswing.com").trim();
+  const pass = (process.env.TITAN_SMTP_PASSWORD || process.env.SMTP_PASS || "").trim();
+  const recipient = (process.env.NOTIFY_EMAIL || "contact@aegiswing.com").trim();
 
   const emailSubject = `[NEW SCOPE] ${serviceName} - ${companyName} (${inquiry.reference})`;
   const emailHtml = buildExecutiveEmailHtml(inquiry);
