@@ -23,14 +23,16 @@ export default function SiteFooter() {
       const distanceFromBottom =
         document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
 
-      if (distanceFromBottom <= 28) {
+      if (distanceFromBottom <= 20) {
         if (!dismissedAtBottom) {
           setOpen(true);
         }
-      } else if (distanceFromBottom > 140) {
-        // Reset dismissal once user scrolls back up, and gently retract sheet
-        setDismissedAtBottom(false);
+      } else if (distanceFromBottom > 32) {
+        // Immediately drop away when scrolling up
         setOpen(false);
+        if (distanceFromBottom > 100) {
+          setDismissedAtBottom(false);
+        }
       }
     };
 
@@ -84,9 +86,8 @@ export default function SiteFooter() {
             <motion.div
               className="glass-footer-scrim"
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              animate={{ opacity: 1, transition: { duration: 1.1, ease: [0.16, 1, 0.3, 1] } }}
+              exit={{ opacity: 0, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
               onClick={handleClose}
               aria-hidden="true"
             />
@@ -97,16 +98,30 @@ export default function SiteFooter() {
               role="dialog"
               aria-label="Let's connect"
               initial={{ y: "100%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              exit={{ y: "100%", opacity: 0 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              animate={{
+                y: "0%",
+                opacity: 1,
+                transition: { duration: 1.45, ease: [0.16, 1, 0.3, 1] },
+              }}
+              exit={{
+                y: "100%",
+                opacity: 0,
+                transition: { duration: 0.22, ease: [0.4, 0, 1, 1] },
+              }}
             >
               <motion.div
                 className="glass-footer-overlay-inner"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.58, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.85, delay: 0.24, ease: [0.16, 1, 0.3, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  y: 8,
+                  transition: { duration: 0.16, ease: "easeIn" },
+                }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "28px" }}>
                   <h2 className="deloitte-footer-heading" style={{ margin: 0 }}>
