@@ -26,7 +26,7 @@ export default function ApiSecurityPage() {
       accentClass="text-cobalt-lime"
       icon="⚡"
       iconVariant="lime"
-      subtitle="Focused manual assessments of REST, GraphQL, and internal service APIs to catch broken object authorization, token misuse, mass assignment, and data exposure before launch."
+      subtitle="Hybrid VA/PT across REST, GraphQL, and internal backend APIs combining automated discovery with hands-on manual exploitation to catch broken object authorization, token misuse, mass assignment, and data exposure."
       standards={["OWASP API Top 10", "OWASP WSTG", "OWASP ASVS", "CVSS & CWE"]}
       testAreas={[
         "Broken Object Level Authorization (BOLA) and cross-tenant data leakage",

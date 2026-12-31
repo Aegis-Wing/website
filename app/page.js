@@ -8,17 +8,13 @@ import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import TurnstileWidget from "./components/TurnstileWidget";
 import TerminalFinding from "./components/TerminalFinding";
+import CyberActionSpiral from "./components/CyberActionSpiral";
+import PracticeArcSelector from "./components/PracticeArcSelector";
+import EngagementLifecycleSection from "./components/EngagementLifecycleSection";
+import StandardsLedgerSection from "./components/StandardsLedgerSection";
+import EngineeringShowcaseSection from "./components/EngineeringShowcaseSection";
 import { HeadlineReveal, Reveal, MagneticWrap } from "./components/Reveal";
-import { IconShield, IconTarget, IconUsers, IconGlobe, IconCode, IconSmartphone, IconCloud } from "./components/Icons";
-
-const MARQUEE_FRAMEWORKS = [
-  "OWASP WSTG v4.2",
-  "OWASP ASVS",
-  "OWASP TOP 10",
-  "OWASP API SECURITY",
-  "OWASP MASVS",
-  "NIST SP 800-115",
-];
+import { IconShield, IconTarget, IconUsers } from "./components/Icons";
 
 const PRACTICE_DOMAINS = [
   {
@@ -30,12 +26,12 @@ const PRACTICE_DOMAINS = [
     serviceCode: "web_vapt",
     route: "/services/web-vapt",
     standards: "OWASP WSTG v4.2 · OWASP ASVS L2 · OWASP Top 10",
-    vectors: "Broken authentication, multi-tenant authorization bypass, SSRF, injection, race conditions, and business logic abuse",
-    accessModel: "Authenticated grey-box or external black-box",
+    vectors: "Broken auth, BOLA/IDOR, SSRF, injection & business logic abuse",
+    accessModel: "Authenticated grey-box or external black-box with UAT roles",
     duration: "5-10 Business Days",
-    deliverables: "Executive risk brief, technical report with reproducible PoCs, remediation guidance, and closure retest where scoped",
+    deliverables: "Exec brief, PoC report, fixes & retest",
     summary:
-      "Manual adversarial assessment of mission-critical web applications, customer portals, and SaaS platforms. We emulate how determined attackers chain authentication, session, and business-logic flaws rather than stopping at automated scanner output.",
+      "Hybrid VA/PT combining Kali Linux & Burp Suite for coverage with hands-on manual exploitation to chain auth, session, and business-logic flaws.",
   },
   {
     id: "api_vapt",
@@ -46,12 +42,12 @@ const PRACTICE_DOMAINS = [
     serviceCode: "api_vapt",
     route: "/services/api-security",
     standards: "OWASP API Security Top 10 · OWASP WSTG · OWASP ASVS",
-    vectors: "BOLA/IDOR, token forgery, OAuth/JWT misconfiguration, mass assignment, GraphQL abuse, and tenant data exposure",
-    accessModel: "REST, GraphQL, or gRPC schema with test roles",
+    vectors: "BOLA/IDOR, token forgery, OAuth/JWT flaws, GraphQL & tenant leaks",
+    accessModel: "Swagger/OpenAPI or Postman collection with scoped test roles",
     duration: "4-8 Business Days",
-    deliverables: "Endpoint coverage matrix, HTTP PoC evidence, CVSS/CWE risk ratings, and code-level authorization fixes",
+    deliverables: "Endpoint matrix, HTTP PoCs & auth fixes",
     summary:
-      "Deep-tier security testing across external and internal APIs. We isolate object-level authorization defects, broken trust boundaries between microservices, and exposed data flows before they reach production traffic.",
+      "Deep-tier security testing across external and backend APIs to isolate object-level auth defects, broken service trust boundaries, and data exposure.",
   },
   {
     id: "mobile_vapt",
@@ -62,12 +58,12 @@ const PRACTICE_DOMAINS = [
     serviceCode: "mobile_vapt",
     route: "/services/mobile-vapt",
     standards: "OWASP MASVS · OWASP MASTG · OWASP MASWE",
-    vectors: "Insecure local storage, cryptographic flaws, traffic interception, reverse engineering exposure, and deep-link/IPC abuse",
-    accessModel: "IPA & APK/AAB binary analysis plus runtime testing",
+    vectors: "Insecure local storage, crypto flaws, MITM bypass & deep-link abuse",
+    accessModel: "IPA & APK/AAB static binary analysis plus runtime testing",
     duration: "5-10 Business Days",
-    deliverables: "MASVS-mapped findings register, reproduction evidence, platform-specific patches, and retest verification",
+    deliverables: "MASVS register, PoCs, patches & retest",
     summary:
-      "Static reverse engineering combined with dynamic runtime instrumentation for native and cross-platform mobile apps. We validate client-side defenses alongside the backend APIs supporting your mobile estate.",
+      "Static reverse engineering paired with dynamic runtime instrumentation for native and cross-platform mobile apps and their supporting APIs.",
   },
   {
     id: "cloud_infra",
@@ -77,13 +73,13 @@ const PRACTICE_DOMAINS = [
     eyebrow: "OFFENSIVE SECURITY · CLOUD ENVIRONMENTS",
     serviceCode: "cloud_infra",
     route: "/services/cloud-security",
-    standards: "CIS Benchmarks · CSA Cloud Controls Matrix · NIST SP 800-115",
-    vectors: "IAM privilege escalation paths, exposed storage and secrets, network misconfiguration, and metadata SSRF",
-    accessModel: "Read-only audited IAM role across AWS, Azure, or GCP",
+    standards: "CIS Benchmarks · CSA Cloud Controls · NIST SP 800-115",
+    vectors: "IAM privilege escalation, exposed buckets/secrets & network drift",
+    accessModel: "Read-only audited IAM role across AWS, Azure, GCP & network IPs",
     duration: "3-7 Business Days",
-    deliverables: "Misconfiguration register mapped to applicable CIS profiles, blast-radius ranking, and hardening templates",
+    deliverables: "CIS drift register, blast-radius & hardening",
     summary:
-      "Structured configuration and architecture reviews across public cloud environments. We pinpoint over-privileged identities, drift from hardening baselines, and unintended internet exposure across compute, storage, and network layers.",
+      "Structured configuration and perimeter reviews across cloud and network assets to eliminate over-privileged IAM roles and unintended exposure.",
   },
   {
     id: "red_team",
@@ -92,14 +88,14 @@ const PRACTICE_DOMAINS = [
     shortTitle: "Adversary Simulation",
     eyebrow: "OFFENSIVE SECURITY · FULL-SCOPE SIMULATION",
     serviceCode: "red_team",
-    route: "/request-assessment?service=red_team",
-    standards: "NIST SP 800-115 · Threat-informed attack scenarios",
-    vectors: "External perimeter compromise, lateral movement, privilege escalation, and detection-response resilience testing",
+    route: "/services/adversary-simulation",
+    standards: "NIST SP 800-115 · Threat-Informed Attack Scenarios",
+    vectors: "Perimeter breach, lateral movement, escalation & detection gaps",
     accessModel: "Objective-driven engagement under signed Rules of Engagement",
     duration: "2-4 Weeks",
-    deliverables: "Kill-chain narrative, detection-gap analysis, prioritized defensive controls, and executive debrief",
+    deliverables: "Kill-chain narrative, telemetry & debrief",
     summary:
-      "Goal-oriented offensive engagements designed to measure how well your people, processes, and telemetry withstand a realistic attacker pursuing critical business assets.",
+      "Goal-oriented offensive engagements measuring how your engineering team, infrastructure, and telemetry withstand a realistic adversary.",
   },
 ];
 
@@ -111,8 +107,8 @@ const METHODOLOGY_STEPS = [
   },
   {
     num: "02",
-    title: "Manual Adversarial Testing",
-    desc: "Execute structured testing informed by OWASP, NIST, and CIS references, prioritizing real-world exploit chains over automated noise.",
+    title: "Hybrid VA/PT Execution",
+    desc: "Combine industry tools (Kali Linux, Burp Suite) for VA breadth with dedicated manual effort for PT to validate real exploit chains.",
   },
   {
     num: "03",
@@ -255,216 +251,112 @@ export default function Home() {
       <SiteHeader visible={navVisible} />
 
       {/* =====================================================================
-          1. EXECUTIVE HERO
+          1. EXECUTIVE 2-COLUMN HERO + LIVE CYBER ACTION SPIRAL
           ===================================================================== */}
-      <section
-        className="hero"
-        id="top"
-        style={{ paddingTop: "148px", paddingBottom: "72px", position: "relative", overflow: "hidden" }}
-      >
+      <section className="hero-split-section" id="top">
         <div className="hero-aurora" aria-hidden="true" />
         <div className="cyber-lines-overlay" aria-hidden="true">
           <div className="cyber-grid-mesh" />
         </div>
 
-        <div
-          style={{
-            position: "relative",
-            zIndex: 1,
-            display: "inline-block",
-            fontSize: "11px",
-            fontWeight: 700,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: "#9aa3b2",
-            marginBottom: "24px",
-          }}
-        >
-          Aegis Wing · Offensive Security &amp; Secure Engineering
-        </div>
+        <div className="hero-split-grid">
+          <div className="hero-split-left">
+            <div
+              style={{
+                display: "inline-block",
+                fontSize: "11px",
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#9aa3b2",
+                marginBottom: "18px",
+              }}
+            >
+              Aegis Wing · Offensive Security &amp; Secure Engineering
+            </div>
 
-        <HeadlineReveal
-          text="Find what breaks before adversaries do."
-          style={{
-            position: "relative",
-            zIndex: 1,
-            fontSize: "clamp(36px, 4.6vw, 56px)",
-            fontWeight: 600,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.1,
-            color: "#f5f7fa",
-            maxWidth: "22ch",
-            margin: "0 auto 22px",
-            textWrap: "balance",
-          }}
-        />
+            <HeadlineReveal
+              text="Break it first. Build it right."
+              style={{
+                fontSize: "clamp(38px, 4.6vw, 58px)",
+                fontWeight: 600,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.08,
+                color: "#f5f7fa",
+                maxWidth: "15ch",
+                margin: "0 0 14px",
+              }}
+            />
 
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            position: "relative",
-            zIndex: 1,
-            fontSize: "clamp(15px, 1.4vw, 18px)",
-            lineHeight: 1.65,
-            color: "#9aa3b2",
-            maxWidth: "58ch",
-            margin: "0 auto 34px",
-            textWrap: "balance",
-          }}
-        >
-          Independent, manual penetration testing across web applications, APIs, mobile platforms, and cloud infrastructure - backed by senior software engineering that helps you remediate decisively.
-        </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                fontSize: "clamp(16px, 1.45vw, 20px)",
+                fontWeight: 500,
+                color: "#cbd5e1",
+                margin: "0 0 14px",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              We test like adversaries. We build like engineers.
+            </motion.p>
 
-        <motion.div
-          className="hero-cta-group"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-          style={{ position: "relative", zIndex: 1 }}
-        >
-          <MagneticWrap>
-            <Link href="/request-assessment?service=web_vapt" className="btn-3d-lime">
-              <span>Book an Assessment</span>
-              <span className="arrow-nudge-icon">→</span>
-            </Link>
-          </MagneticWrap>
-          <a
-            href="/aegis-wing-security-solutions-corporate-deck.pdf"
-            download
-            className="btn-3d-glass"
-          >
-            Download Corporate Deck ↓
-          </a>
-        </motion.div>
-      </section>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                fontSize: "clamp(14.5px, 1.25vw, 16px)",
+                lineHeight: 1.65,
+                color: "#9aa3b2",
+                maxWidth: "52ch",
+                margin: "0 0 28px",
+              }}
+            >
+              A hybrid VA/PT approach combining industry tooling and manual effort across web, API, mobile, and cloud - paired with disciplined, human-architected software engineering built for production, not vibe-coded.
+            </motion.p>
 
-      {/* =====================================================================
-          INFINITE HORIZONTAL ROTATING STANDARDS MARQUEE (PAUSES ON HOVER)
-          ===================================================================== */}
-      <div className="framework-marquee-wrap" aria-label="Recognized security standards">
-        <div className="framework-marquee-track">
-          {[...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS].map((item, idx) => (
-            <span key={`${item}-${idx}`} className="framework-marquee-item">
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* =====================================================================
-          2. REVAMPED PRACTICE & METHODOLOGY EXPLORER (LEFT RAIL + DOSSIER)
-          ===================================================================== */}
-      <section className="practice-explorer" id="vapt" aria-labelledby="practice-heading">
-        <div className="practice-explorer-header">
-          <div>
-            <span className="practice-explorer-eyebrow">Offensive Security Practice</span>
-            <h2 className="practice-explorer-title" id="practice-heading">
-              Assessment scope by target estate
-            </h2>
-          </div>
-          <p style={{ margin: 0, fontSize: "14px", color: "#8f99aa", maxWidth: "400px", lineHeight: 1.55 }}>
-            Select a testing discipline to review applicable standards, threat scenarios, authorization model, and expected deliverables.
-          </p>
-        </div>
-
-        <div className="practice-explorer-grid">
-          <div className="practice-rail" role="tablist" aria-label="Security testing disciplines">
-            {PRACTICE_DOMAINS.map((domain) => {
-              const isActive = selectedPractice.id === domain.id;
-              return (
-                <button
-                  key={domain.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`practice-rail-item ${isActive ? "active" : ""}`}
-                  onClick={() => setSelectedPractice(domain)}
-                >
-                  <span className="practice-rail-num">{domain.num}</span>
-                  <span className="practice-rail-name">{domain.title}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="practice-dossier" role="tabpanel">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedPractice.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            <motion.div
+              className="hero-cta-group"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              style={{ justifyContent: "flex-start" }}
+            >
+              <MagneticWrap>
+                <Link href="/request-assessment?service=web_vapt" className="btn-3d-lime">
+                  <span>Book an Assessment</span>
+                  <span className="arrow-nudge-icon">→</span>
+                </Link>
+              </MagneticWrap>
+              <a
+                href="/aegis-wing-security-solutions-corporate-deck.pdf"
+                download
+                className="btn-3d-glass"
               >
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    letterSpacing: "0.14em",
-                    color: "#60a5fa",
-                    marginBottom: "10px",
-                  }}
-                >
-                  {selectedPractice.eyebrow}
-                </span>
-                <h3
-                  style={{
-                    fontSize: "clamp(24px, 2.5vw, 32px)",
-                    fontWeight: 600,
-                    letterSpacing: "-0.025em",
-                    color: "#f5f7fa",
-                    margin: "0 0 14px",
-                  }}
-                >
-                  {selectedPractice.title}
-                </h3>
-                <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#a8b2c2", margin: 0, maxWidth: "66ch" }}>
-                  {selectedPractice.summary}
-                </p>
+                Download Corporate Deck ↓
+              </a>
+            </motion.div>
 
-                <div className="practice-dossier-meta-row">
-                  <div>
-                    <span className="practice-meta-label">Reference Frameworks</span>
-                    <span className="practice-meta-value">{selectedPractice.standards}</span>
-                  </div>
-                  <div>
-                    <span className="practice-meta-label">Primary Threat Scenarios</span>
-                    <span className="practice-meta-value">{selectedPractice.vectors}</span>
-                  </div>
-                  <div>
-                    <span className="practice-meta-label">Authorization &amp; Access</span>
-                    <span className="practice-meta-value">{selectedPractice.accessModel}</span>
-                    <span className="practice-meta-sub">Signed Rules of Engagement required before execution</span>
-                  </div>
-                  <div>
-                    <span className="practice-meta-label">Typical Duration &amp; Output</span>
-                    <span className="practice-meta-value">{selectedPractice.duration}</span>
-                    <span className="practice-meta-sub">{selectedPractice.deliverables}</span>
-                  </div>
-                </div>
+            <div className="hero-proof-row">
+              <span>Hybrid VA/PT (Tool + Manual)</span>
+              <span>Engineered, Not Vibe-Coded</span>
+              <span>Signed RoE &amp; NDA</span>
+            </div>
+          </div>
 
-                <TerminalFinding domainId={selectedPractice.id} />
-
-                <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
-                  <Link
-                    href={`/request-assessment?service=${selectedPractice.serviceCode}`}
-                    className="btn-3d-cobalt"
-                  >
-                    <span>Scope {selectedPractice.shortTitle}</span>
-                    <span className="arrow-nudge-icon">→</span>
-                  </Link>
-                  <Link href={selectedPractice.route} className="btn-3d-glass">
-                    View Service Details
-                  </Link>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+          <div className="hero-split-right">
+            <CyberActionSpiral compact />
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          2. SEMI-CIRCLE ARC PRACTICE SELECTOR (UNIFIED DOME)
+          ===================================================================== */}
+      <PracticeArcSelector domains={PRACTICE_DOMAINS} />
 
       {/* =====================================================================
           3. EXECUTIVE PRINCIPLES (3 CRISP ARCHITECTURAL COLUMNS)
@@ -484,10 +376,10 @@ export default function Home() {
             <div style={{ color: "#60a5fa", marginTop: "2px", flexShrink: 0 }}><IconTarget size={20} /></div>
             <div>
               <h3 style={{ fontSize: "16px", fontWeight: 600, color: "#f5f7fa", margin: "0 0 6px" }}>
-                Evidence Over Volume
+                Hybrid VA/PT (Tool + Manual Effort)
               </h3>
               <p style={{ fontSize: "14px", color: "#9aa3b2", lineHeight: 1.6, margin: 0 }}>
-                Every reported weakness is manually validated with reproducible proof-of-concept evidence and clear business risk. No unverified scanner dumps.
+                A hybrid approach pairing trusted tools (Kali Linux, Burp Suite) for thorough VA with dedicated manual effort for PT to verify every exploit path and eliminate false positives.
               </p>
             </div>
           </div>
@@ -518,147 +410,19 @@ export default function Home() {
       </section>
 
       {/* =====================================================================
-          4. ENGAGEMENT LIFECYCLE
+          4. ENGAGEMENT LIFECYCLE (DIRECTIONAL SCROLL SLIDE: IN LEFT / OUT RIGHT)
           ===================================================================== */}
-      <section style={{ maxWidth: "1180px", margin: "0 auto 88px", padding: "0 24px" }}>
-        <Reveal>
-        <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "20px", marginBottom: "32px" }}>
-          <span className="practice-explorer-eyebrow">Engagement Lifecycle</span>
-          <h2 className="practice-explorer-title">How every assessment is executed</h2>
-        </div>
-
-        <div className="deck-process-grid" style={{ marginTop: 0 }}>
-          {METHODOLOGY_STEPS.map((step) => (
-            <div
-              key={step.num}
-              style={{
-                borderTop: "2px solid rgba(59, 130, 246, 0.45)",
-                paddingTop: "20px",
-              }}
-            >
-              <div style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", color: "#60a5fa", marginBottom: "10px" }}>
-                PHASE {step.num}
-              </div>
-              <h3 style={{ fontSize: "18px", fontWeight: 600, color: "#f5f7fa", margin: "0 0 10px" }}>
-                {step.title}
-              </h3>
-              <p style={{ fontSize: "14px", color: "#9aa3b2", lineHeight: 1.6, margin: 0 }}>
-                {step.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-        </Reveal>
-      </section>
+      <EngagementLifecycleSection steps={METHODOLOGY_STEPS} />
 
       {/* =====================================================================
-          5. STANDARDS & FRAMEWORKS MATRIX
+          5. INNOVATIVE STANDARDS & FRAMEWORKS LEDGER (NO BOXES)
           ===================================================================== */}
-      <section className="standards-section" id="standards-matrix" style={{ paddingTop: "20px" }}>
-        <div className="standards-section-header">
-          <span className="practice-explorer-eyebrow">Methodology References</span>
-          <h2 className="practice-explorer-title" style={{ marginBottom: "12px" }}>
-            Standards &amp; Frameworks
-          </h2>
-          <p className="section-desc" style={{ color: "#9aa3b2" }}>
-            Engagements are informed by recognized industry standards tailored to the architecture, scope, and risk profile of each client system.
-          </p>
-        </div>
-
-        <div className="standards-filter-bar" role="tablist" aria-label="Filter frameworks">
-          {[
-            { id: "ALL", label: "All References" },
-            { id: "OFFENSIVE", label: "Offensive Testing" },
-            { id: "DEVELOPMENT", label: "Secure Development" },
-            { id: "CLOUD", label: "Cloud & Governance" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`filter-pill ${standardsFilter === tab.id ? "active" : ""}`}
-              onClick={() => setStandardsFilter(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="frameworks-grid" style={{ marginTop: "24px" }}>
-          {displayedFrameworks.map((fw) => (
-            <article key={fw.id} className="framework-card" style={{ padding: "24px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "12px" }}>
-                <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", color: "#60a5fa", textTransform: "uppercase" }}>
-                  {fw.abbreviation}
-                </span>
-                <span style={{ fontSize: "11px", color: "#6e7889" }}>{fw.versionNote}</span>
-              </div>
-              <h3 style={{ fontSize: "17px", fontWeight: 600, color: "#f5f7fa", margin: "0 0 8px" }}>
-                {fw.fullName}
-              </h3>
-              <p style={{ fontSize: "13px", color: "#9aa3b2", lineHeight: 1.6, margin: "0 0 16px" }}>
-                {fw.purpose}
-              </p>
-              <a
-                href={fw.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ fontSize: "13px", fontWeight: 500, color: "#e2e8f0", textDecoration: "underline", textUnderlineOffset: "4px" }}
-              >
-                Official specification ↗
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <div style={{ marginTop: "28px", textAlign: "center" }}>
-          <Link href="/standards" className="btn-3d-glass">
-            View Complete Standards Directory →
-          </Link>
-        </div>
-      </section>
+      <StandardsLedgerSection frameworks={CORE_FRAMEWORKS} />
 
       {/* =====================================================================
-          6. SECURE DIGITAL ENGINEERING CAPABILITIES
+          6. ENGINEERING & DEVELOPMENT (LEFT/RIGHT SCROLL CHOREOGRAPHY)
           ===================================================================== */}
-      <section style={{ maxWidth: "1180px", margin: "0 auto 88px", padding: "0 24px" }} id="capabilities">
-        <Reveal>
-        <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "20px", marginBottom: "28px" }}>
-          <span className="practice-explorer-eyebrow">Advisory &amp; Engineering</span>
-          <h2 className="practice-explorer-title">Built secure from the first commit</h2>
-        </div>
-
-        <div className="bento-grid" style={{ marginTop: 0 }}>
-          <div className="bento-card" style={{ padding: "28px" }}>
-            <div style={{ color: "#60a5fa", marginBottom: "14px" }}><IconGlobe size={20} /></div>
-            <h3 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px" }}>Web Application Engineering</h3>
-            <p style={{ fontSize: "14px", color: "#9aa3b2", lineHeight: 1.6, margin: 0 }}>
-              Resilient SaaS platforms and enterprise web applications engineered with least-privilege architecture and OWASP ASVS controls.
-            </p>
-          </div>
-          <div className="bento-card" style={{ padding: "28px" }}>
-            <div style={{ color: "#60a5fa", marginBottom: "14px" }}><IconCode size={20} /></div>
-            <h3 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px" }}>Corporate Web Platforms</h3>
-            <p style={{ fontSize: "14px", color: "#9aa3b2", lineHeight: 1.6, margin: 0 }}>
-              Fast, accessible, hardened websites built for enterprise credibility, search visibility, and strict HTTP security posture.
-            </p>
-          </div>
-          <div className="bento-card" style={{ padding: "28px" }}>
-            <div style={{ color: "#60a5fa", marginBottom: "14px" }}><IconSmartphone size={20} /></div>
-            <h3 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px" }}>Mobile Application Development</h3>
-            <p style={{ fontSize: "14px", color: "#9aa3b2", lineHeight: 1.6, margin: 0 }}>
-              iOS and Android applications integrating secure storage, strong authentication flows, and hardened API communication.
-            </p>
-          </div>
-          <div className="bento-card" style={{ padding: "28px" }}>
-            <div style={{ color: "#60a5fa", marginBottom: "14px" }}><IconCloud size={20} /></div>
-            <h3 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px" }}>Secure Source Code Review</h3>
-            <p style={{ fontSize: "14px", color: "#9aa3b2", lineHeight: 1.6, margin: 0 }}>
-              Manual line-by-line review of critical repositories to eliminate injection, broken access control, and secrets exposure before release.
-            </p>
-          </div>
-        </div>
-        </Reveal>
-      </section>
+      <EngineeringShowcaseSection />
 
       {/* =====================================================================
           7. FINAL SECTION BEFORE FOOTER: EXECUTIVE INQUIRY FORM (OPTION A)

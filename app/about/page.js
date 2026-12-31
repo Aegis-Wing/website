@@ -9,8 +9,8 @@ import { IconShield, IconTarget, IconUsers } from "../components/Icons";
 const PILLARS = [
   {
     icon: IconTarget,
-    title: "Quality is never negotiable",
-    desc: "Every vulnerability we report is manually validated with reproducible proof-of-concept evidence and clear remediation steps. No automated scanner dumps and no shortcuts.",
+    title: "Hybrid precision, never shortcuts",
+    desc: "For VAPT, we pair industry tooling (Kali Linux, Burp Suite) for thorough vulnerability assessment with hands-on manual penetration testing. For development, we write clean, architected code - never brittle vibe-coded output.",
   },
   {
     icon: IconShield,
@@ -32,8 +32,8 @@ const LIFECYCLE = [
   },
   {
     num: "02",
-    title: "Manual Adversarial Testing",
-    desc: "Execute structured testing informed by OWASP, NIST, and CIS references, prioritizing real exploit paths over scanner noise.",
+    title: "Hybrid VA/PT Execution",
+    desc: "A hybrid approach combining industry tools (Kali Linux, Burp Suite) for VA with dedicated manual effort for PT to validate real exploit paths.",
   },
   {
     num: "03",

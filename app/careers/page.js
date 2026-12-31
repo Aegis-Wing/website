@@ -5,6 +5,8 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { HeadlineReveal, Reveal, MagneticWrap } from "../components/Reveal";
 
+const LINKEDIN_JOBS_URL = "https://www.linkedin.com/company/aegiswing/jobs/";
+
 const AREAS = [
   {
     title: "Penetration Testing",
@@ -96,12 +98,23 @@ export default function CareersPage() {
                 <p style={{ fontSize: "14px", color: "#9aa3b2", lineHeight: 1.6, margin: "0 0 20px", flex: 1 }}>
                   {area.desc}
                 </p>
-                <a
-                  href={`mailto:contact@aegiswing.com?subject=${encodeURIComponent(area.subject)}`}
-                  style={{ fontSize: "13px", fontWeight: 600, color: "#60a5fa" }}
-                >
-                  Apply via email <span className="arrow-nudge-icon">→</span>
-                </a>
+                <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap" }}>
+                  <a
+                    href={LINKEDIN_JOBS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ fontSize: "13px", fontWeight: 600, color: "#60a5fa" }}
+                  >
+                    LinkedIn Jobs <span className="arrow-nudge-icon">↗</span>
+                  </a>
+                  <span style={{ color: "#475569" }}>·</span>
+                  <a
+                    href={`mailto:contact@aegiswing.com?subject=${encodeURIComponent(area.subject)}`}
+                    style={{ fontSize: "13px", fontWeight: 500, color: "#cbd5e1" }}
+                  >
+                    Email Resume →
+                  </a>
+                </div>
               </article>
             </Reveal>
           ))}
@@ -125,13 +138,21 @@ export default function CareersPage() {
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
               <MagneticWrap>
                 <a
-                  href="mailto:contact@aegiswing.com?subject=Careers%20-%20%5BRole%5D"
+                  href={LINKEDIN_JOBS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-3d-lime"
                 >
-                  <span>Send Resume</span>
-                  <span className="arrow-nudge-icon">→</span>
+                  <span>View Openings on LinkedIn</span>
+                  <span className="arrow-nudge-icon">↗</span>
                 </a>
               </MagneticWrap>
+              <a
+                href="mailto:contact@aegiswing.com?subject=Careers%20-%20Application"
+                className="btn-3d-cobalt"
+              >
+                Email contact@aegiswing.com →
+              </a>
               <Link href="/about" className="btn-3d-glass">
                 Learn about Aegis
               </Link>

@@ -1,5 +1,6 @@
 import Script from "next/script";
 import JsonLd from "./components/JsonLd";
+import LiquidMagneticController from "./components/LiquidMagneticController";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://aegiswing.com";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <JsonLd data={organizationSchema} />
+        <LiquidMagneticController />
         {PLAUSIBLE_DOMAIN && (
           <Script
             defer

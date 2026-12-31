@@ -26,7 +26,7 @@ export default function WebVaptPage() {
       accentClass="text-lime-cobalt"
       icon="🌐"
       iconVariant="cobalt"
-      subtitle="Manual-precision vulnerability assessments and penetration testing for modern SaaS platforms, customer portals, and corporate web applications. Proof over promises, zero scanner-dump shortcuts."
+      subtitle="Hybrid vulnerability assessment and manual penetration testing using Kali Linux, Burp Suite, and custom exploitation techniques for SaaS platforms, customer portals, and corporate web applications."
       standards={["OWASP WSTG", "OWASP ASVS", "OWASP Top 10", "CWE & CVSS"]}
       testAreas={[
         "Authentication, session management, MFA bypass, and password reset workflows",

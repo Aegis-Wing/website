@@ -94,7 +94,17 @@ export default function SiteHeader({ visible = true }) {
         </nav>
 
         <div className="header-actions">
-          <Link className="header-mail-link" href="/#contact">
+          <Link
+            className="header-mail-link"
+            href="/#contact"
+            onClick={(e) => {
+              const el = document.getElementById("contact");
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
+          >
             Contact
           </Link>
           <Link className="header-cta" href="/request-assessment?service=web_vapt" prefetch>
