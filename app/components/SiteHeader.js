@@ -3,30 +3,20 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconMail, IconCheck, IconMenu, IconClose } from "./Icons";
+import { IconMenu, IconClose } from "./Icons";
+import { ScrollProgressBar } from "./Reveal";
 
 const NAV_ITEMS = [
   { href: "/services/web-vapt", label: "Services" },
   { href: "/standards", label: "Standards" },
-  { href: "/#vapt", label: "Disciplines" },
-  { href: "/#contact", label: "Scope" },
+  { href: "/about", label: "About" },
+  { href: "/careers", label: "Careers" },
   { href: "/aegis-wing-security-solutions-corporate-deck.pdf", label: "Deck", external: true },
 ];
 
 export default function SiteHeader({ visible = true }) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [copiedMail, setCopiedMail] = useState(false);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("contact@aegiswing.com");
-      setCopiedMail(true);
-      setTimeout(() => setCopiedMail(false), 2000);
-    } catch {
-      window.location.href = "mailto:contact@aegiswing.com";
-    }
-  };
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -46,12 +36,15 @@ export default function SiteHeader({ visible = true }) {
 
   const isActive = (href) => {
     if (href === "/standards") return pathname === "/standards";
+    if (href === "/about") return pathname === "/about";
+    if (href === "/careers") return pathname === "/careers";
     if (href === "/services/web-vapt") return pathname?.startsWith("/services");
     return false;
   };
 
   return (
     <>
+      <ScrollProgressBar />
       <header
         className="site-header"
         style={{
@@ -62,7 +55,8 @@ export default function SiteHeader({ visible = true }) {
           <img className="brand-mark" src="/aegis-logo.png" alt="Aegis Wing" />
           <span
             style={{
-              font: "800 11px/1 var(--mono)",
+              fontSize: "11px",
+              fontWeight: 700,
               letterSpacing: "0.18em",
               color: "#94a3b8",
               paddingLeft: "10px",
@@ -80,7 +74,7 @@ export default function SiteHeader({ visible = true }) {
                 key={item.href}
                 href={item.href}
                 download
-                style={{ color: "#b8ff00", fontWeight: 600 }}
+                style={{ color: "#cbd5e1", fontWeight: 500 }}
               >
                 {item.label} ↓
               </a>
@@ -89,8 +83,8 @@ export default function SiteHeader({ visible = true }) {
                 key={item.href}
                 href={item.href}
                 style={{
-                  color: isActive(item.href) ? "#b8ff00" : undefined,
-                  fontWeight: isActive(item.href) ? 700 : 500,
+                  color: isActive(item.href) ? "#ffffff" : undefined,
+                  fontWeight: isActive(item.href) ? 600 : 500,
                 }}
               >
                 {item.label}
@@ -100,24 +94,12 @@ export default function SiteHeader({ visible = true }) {
         </nav>
 
         <div className="header-actions">
-          <button
-            type="button"
-            className={`header-mail-link ${copiedMail ? "pulse-confirm" : ""}`}
-            onClick={copyEmail}
-            title="Click to copy contact@aegiswing.com"
-            style={
-              copiedMail
-                ? { borderColor: "#b8ff00", color: "#b8ff00", background: "rgba(184, 255, 0, 0.14)" }
-                : undefined
-            }
-          >
-            <span style={{ display: "inline-flex", alignItems: "center" }}>
-              {copiedMail ? <IconCheck size={14} /> : <IconMail size={14} />}
-            </span>
-            <span>{copiedMail ? "Copied!" : "contact@aegiswing.com"}</span>
-          </button>
+          <Link className="header-mail-link" href="/#contact">
+            Contact
+          </Link>
           <Link className="header-cta" href="/request-assessment?service=web_vapt" prefetch>
-            Book an Assessment →
+            <span>Book an Assessment</span>
+            <span className="arrow-nudge-icon">→</span>
           </Link>
         </div>
 
@@ -155,17 +137,16 @@ export default function SiteHeader({ visible = true }) {
 
             <nav className="mobile-drawer-links">
               <Link href="/" onClick={() => setDrawerOpen(false)}>Home</Link>
-              <Link href="/#vapt" onClick={() => setDrawerOpen(false)}>Offensive Security</Link>
+              <Link href="/about" onClick={() => setDrawerOpen(false)}>Learn about Aegis</Link>
               <Link href="/services/web-vapt" onClick={() => setDrawerOpen(false)}>Web Application VAPT</Link>
               <Link href="/services/api-security" onClick={() => setDrawerOpen(false)}>API Security Testing</Link>
               <Link href="/services/mobile-vapt" onClick={() => setDrawerOpen(false)}>Mobile App VAPT</Link>
               <Link href="/services/cloud-security" onClick={() => setDrawerOpen(false)}>Cloud &amp; Infra Audits</Link>
               <Link href="/standards" onClick={() => setDrawerOpen(false)}>Standards &amp; Methodologies</Link>
-              <Link href="/privacy" onClick={() => setDrawerOpen(false)}>Privacy Policy</Link>
+              <Link href="/careers" onClick={() => setDrawerOpen(false)}>Explore Careers</Link>
               <a
                 href="/aegis-wing-security-solutions-corporate-deck.pdf"
                 download
-                style={{ color: "#b8ff00" }}
                 onClick={() => setDrawerOpen(false)}
               >
                 Download Corporate Deck (PDF) ↓
@@ -179,15 +160,16 @@ export default function SiteHeader({ visible = true }) {
                 style={{ width: "100%" }}
                 onClick={() => setDrawerOpen(false)}
               >
-                Request Scope →
+                Book an Assessment →
               </Link>
-              <a
-                href="mailto:contact@aegiswing.com"
+              <Link
+                href="/#contact"
                 className="btn-3d-glass"
                 style={{ width: "100%", fontSize: "13px" }}
+                onClick={() => setDrawerOpen(false)}
               >
-                contact@aegiswing.com
-              </a>
+                Contact
+              </Link>
             </div>
           </aside>
         </>

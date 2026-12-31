@@ -4,6 +4,8 @@ export default function sitemap() {
   const lastModified = new Date();
   const routes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/about", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/careers", priority: 0.8, changeFrequency: "monthly" },
     { path: "/standards", priority: 0.9, changeFrequency: "monthly" },
     { path: "/services/web-vapt", priority: 0.9, changeFrequency: "monthly" },
     { path: "/services/api-security", priority: 0.9, changeFrequency: "monthly" },

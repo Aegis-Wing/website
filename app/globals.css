@@ -4152,3 +4152,197 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   PROFESSIONAL MOTION & PRODUCT-STUDIO ANIMATION LAYER
+   (Calm, purposeful, > 100ms, prefers-reduced-motion compliant)
+   ========================================================================== */
+
+/* 1. Slow Deep Navy-Cobalt Aurora behind Hero (26s calm drift) */
+@keyframes aegis-aurora-drift {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); opacity: 0.72; }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.5; }
+}
+
+.hero-aurora {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  width: min(1100px, 120vw);
+  height: 520px;
+  margin-left: calc(min(1100px, 120vw) / -2);
+  background:
+    radial-gradient(ellipse 46% 54% at 36% 45%, rgba(37, 99, 235, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 48% at 66% 55%, rgba(59, 130, 246, 0.14) 0%, transparent 70%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+  animation: aegis-aurora-drift 26s ease-in-out infinite;
+}
+
+/* 2. Infinite Framework Marquee */
+@keyframes aegis-marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.framework-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 12, 16, 0.7);
+  padding: 16px 0;
+  margin-bottom: 72px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.framework-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 44px;
+  animation: aegis-marquee-scroll 38s linear infinite;
+}
+
+.framework-marquee-wrap:hover .framework-marquee-track {
+  animation-play-state: paused;
+}
+
+.framework-marquee-item {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c8799;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.framework-marquee-item::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.65);
+}
+
+/* 3. Sanitized Terminal Finding Panel */
+.terminal-finding-box {
+  background: #06080c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.terminal-finding-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.terminal-finding-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #60a5fa;
+}
+
+.terminal-finding-status {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #6e7889;
+}
+
+.terminal-finding-lines {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.terminal-finding-line {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  animation: aegis-line-in 0.28s ease-out both;
+}
+
+@keyframes aegis-line-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. Subtle Card Hover Lift & Hairline Light Sweep */
+.bento-card,
+.framework-card,
+.about-pillar-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.26s ease, background-color 0.26s ease !important;
+}
+
+.bento-card:hover,
+.framework-card:hover,
+.about-pillar-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(59, 130, 246, 0.38) !important;
+  background: #0f131b !important;
+}
+
+/* 5. Animated Link Underlines & Arrow Nudge */
+.main-nav a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: #3b82f6;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.arrow-nudge-icon {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a:hover .arrow-nudge-icon,
+button:hover .arrow-nudge-icon {
+  transform: translateX(4px);
+}
+
+/* About & Careers Page Surfaces */
+.about-pillar-card {
+  background: #0a0c10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora,
+  .framework-marquee-track,
+  .terminal-finding-line {
+    animation: none !important;
+  }
+}

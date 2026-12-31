@@ -2,12 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { CORE_FRAMEWORKS } from "./lib/standards-data";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import TurnstileWidget from "./components/TurnstileWidget";
+import TerminalFinding from "./components/TerminalFinding";
+import { HeadlineReveal, Reveal, MagneticWrap } from "./components/Reveal";
 import { IconShield, IconTarget, IconUsers, IconGlobe, IconCode, IconSmartphone, IconCloud } from "./components/Icons";
+
+const MARQUEE_FRAMEWORKS = [
+  "OWASP WSTG v4.2",
+  "OWASP ASVS",
+  "OWASP TOP 10",
+  "OWASP API SECURITY",
+  "OWASP MASVS",
+  "NIST SP 800-115",
+  "NIST SSDF SP 800-218",
+  "CIS BENCHMARKS",
+  "CSA CLOUD CONTROLS MATRIX",
+  "CWE",
+  "CVSS",
+];
 
 const PRACTICE_DOMAINS = [
   {
@@ -305,67 +321,79 @@ export default function Home() {
       {/* =====================================================================
           1. EXECUTIVE HERO
           ===================================================================== */}
-      <motion.section
+      <section
         className="hero"
         id="top"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        style={{ paddingTop: "152px", paddingBottom: "84px" }}
+        style={{ paddingTop: "148px", paddingBottom: "72px", position: "relative", overflow: "hidden" }}
       >
+        <div className="hero-aurora" aria-hidden="true" />
         <div className="cyber-lines-overlay" aria-hidden="true">
           <div className="cyber-grid-mesh" />
         </div>
 
         <div
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "10px",
+            position: "relative",
+            zIndex: 1,
+            display: "inline-block",
             fontSize: "11px",
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
             color: "#9aa3b2",
-            marginBottom: "28px",
+            marginBottom: "24px",
           }}
         >
-          <span style={{ width: "28px", height: "1px", background: "#3b82f6" }} />
-          <span>Aegis Wing · Offensive Security &amp; Secure Engineering</span>
+          Aegis Wing · Offensive Security &amp; Secure Engineering
         </div>
 
-        <h1
+        <HeadlineReveal
+          text="Find what breaks before adversaries do."
           style={{
-            fontSize: "clamp(40px, 5.6vw, 68px)",
+            position: "relative",
+            zIndex: 1,
+            fontSize: "clamp(36px, 4.6vw, 56px)",
             fontWeight: 600,
-            letterSpacing: "-0.035em",
-            lineHeight: 1.06,
+            letterSpacing: "-0.03em",
+            lineHeight: 1.1,
             color: "#f5f7fa",
-            maxWidth: "16ch",
-            margin: "0 auto 24px",
+            maxWidth: "22ch",
+            margin: "0 auto 22px",
             textWrap: "balance",
           }}
-        >
-          Find what breaks before adversaries do.
-        </h1>
+        />
 
-        <p
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
           style={{
-            fontSize: "clamp(16px, 1.45vw, 19px)",
+            position: "relative",
+            zIndex: 1,
+            fontSize: "clamp(15px, 1.4vw, 18px)",
             lineHeight: 1.65,
             color: "#9aa3b2",
             maxWidth: "58ch",
-            margin: "0 auto 36px",
+            margin: "0 auto 34px",
             textWrap: "balance",
           }}
         >
           Independent, manual penetration testing across web applications, APIs, mobile platforms, and cloud infrastructure - backed by senior software engineering that helps you remediate decisively.
-        </p>
+        </motion.p>
 
-        <div className="hero-cta-group">
-          <Link href="/request-assessment?service=web_vapt" className="btn-3d-lime">
-            Request an Assessment →
-          </Link>
+        <motion.div
+          className="hero-cta-group"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+          style={{ position: "relative", zIndex: 1 }}
+        >
+          <MagneticWrap>
+            <Link href="/request-assessment?service=web_vapt" className="btn-3d-lime">
+              <span>Book an Assessment</span>
+              <span className="arrow-nudge-icon">→</span>
+            </Link>
+          </MagneticWrap>
           <a
             href="/aegis-wing-security-solutions-corporate-deck.pdf"
             download
@@ -373,8 +401,21 @@ export default function Home() {
           >
             Download Corporate Deck ↓
           </a>
+        </motion.div>
+      </section>
+
+      {/* =====================================================================
+          INFINITE FRAMEWORK MARQUEE
+          ===================================================================== */}
+      <div className="framework-marquee-wrap" aria-label="Recognized security standards">
+        <div className="framework-marquee-track">
+          {[...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="framework-marquee-item">
+              {item}
+            </span>
+          ))}
         </div>
-      </motion.section>
+      </div>
 
       {/* =====================================================================
           2. REVAMPED PRACTICE & METHODOLOGY EXPLORER (LEFT RAIL + DOSSIER)
@@ -413,65 +454,78 @@ export default function Home() {
           </div>
 
           <div className="practice-dossier" role="tabpanel">
-            <span
-              style={{
-                display: "block",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.14em",
-                color: "#60a5fa",
-                marginBottom: "10px",
-              }}
-            >
-              {selectedPractice.eyebrow}
-            </span>
-            <h3
-              style={{
-                fontSize: "clamp(24px, 2.5vw, 32px)",
-                fontWeight: 600,
-                letterSpacing: "-0.025em",
-                color: "#f5f7fa",
-                margin: "0 0 14px",
-              }}
-            >
-              {selectedPractice.title}
-            </h3>
-            <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#a8b2c2", margin: 0, maxWidth: "66ch" }}>
-              {selectedPractice.summary}
-            </p>
-
-            <div className="practice-dossier-meta-row">
-              <div>
-                <span className="practice-meta-label">Reference Frameworks</span>
-                <span className="practice-meta-value">{selectedPractice.standards}</span>
-              </div>
-              <div>
-                <span className="practice-meta-label">Primary Threat Scenarios</span>
-                <span className="practice-meta-value">{selectedPractice.vectors}</span>
-              </div>
-              <div>
-                <span className="practice-meta-label">Authorization &amp; Access</span>
-                <span className="practice-meta-value">{selectedPractice.accessModel}</span>
-                <span className="practice-meta-sub">Signed Rules of Engagement required before execution</span>
-              </div>
-              <div>
-                <span className="practice-meta-label">Typical Duration &amp; Output</span>
-                <span className="practice-meta-value">{selectedPractice.duration}</span>
-                <span className="practice-meta-sub">{selectedPractice.deliverables}</span>
-              </div>
-            </div>
-
-            <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
-              <Link
-                href={`/request-assessment?service=${selectedPractice.serviceCode}`}
-                className="btn-3d-cobalt"
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedPractice.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               >
-                Scope {selectedPractice.shortTitle} →
-              </Link>
-              <Link href={selectedPractice.route} className="btn-3d-glass">
-                View Service Details
-              </Link>
-            </div>
+                <span
+                  style={{
+                    display: "block",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    letterSpacing: "0.14em",
+                    color: "#60a5fa",
+                    marginBottom: "10px",
+                  }}
+                >
+                  {selectedPractice.eyebrow}
+                </span>
+                <h3
+                  style={{
+                    fontSize: "clamp(24px, 2.5vw, 32px)",
+                    fontWeight: 600,
+                    letterSpacing: "-0.025em",
+                    color: "#f5f7fa",
+                    margin: "0 0 14px",
+                  }}
+                >
+                  {selectedPractice.title}
+                </h3>
+                <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#a8b2c2", margin: 0, maxWidth: "66ch" }}>
+                  {selectedPractice.summary}
+                </p>
+
+                <div className="practice-dossier-meta-row">
+                  <div>
+                    <span className="practice-meta-label">Reference Frameworks</span>
+                    <span className="practice-meta-value">{selectedPractice.standards}</span>
+                  </div>
+                  <div>
+                    <span className="practice-meta-label">Primary Threat Scenarios</span>
+                    <span className="practice-meta-value">{selectedPractice.vectors}</span>
+                  </div>
+                  <div>
+                    <span className="practice-meta-label">Authorization &amp; Access</span>
+                    <span className="practice-meta-value">{selectedPractice.accessModel}</span>
+                    <span className="practice-meta-sub">Signed Rules of Engagement required before execution</span>
+                  </div>
+                  <div>
+                    <span className="practice-meta-label">Typical Duration &amp; Output</span>
+                    <span className="practice-meta-value">{selectedPractice.duration}</span>
+                    <span className="practice-meta-sub">{selectedPractice.deliverables}</span>
+                  </div>
+                </div>
+
+                <TerminalFinding domainId={selectedPractice.id} />
+
+                <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
+                  <Link
+                    href={`/request-assessment?service=${selectedPractice.serviceCode}`}
+                    className="btn-3d-cobalt"
+                  >
+                    <span>Scope {selectedPractice.shortTitle}</span>
+                    <span className="arrow-nudge-icon">→</span>
+                  </Link>
+                  <Link href={selectedPractice.route} className="btn-3d-glass">
+                    View Service Details
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
@@ -480,6 +534,7 @@ export default function Home() {
           3. EXECUTIVE PRINCIPLES (3 CRISP ARCHITECTURAL COLUMNS)
           ===================================================================== */}
       <section style={{ maxWidth: "1180px", margin: "0 auto 88px", padding: "0 24px" }}>
+        <Reveal>
         <div
           style={{
             display: "grid",
@@ -523,12 +578,14 @@ export default function Home() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* =====================================================================
           4. ENGAGEMENT LIFECYCLE
           ===================================================================== */}
       <section style={{ maxWidth: "1180px", margin: "0 auto 88px", padding: "0 24px" }}>
+        <Reveal>
         <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "20px", marginBottom: "32px" }}>
           <span className="practice-explorer-eyebrow">Engagement Lifecycle</span>
           <h2 className="practice-explorer-title">How every assessment is executed</h2>
@@ -555,6 +612,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        </Reveal>
       </section>
 
       {/* =====================================================================
@@ -627,6 +685,7 @@ export default function Home() {
           6. SECURE DIGITAL ENGINEERING CAPABILITIES
           ===================================================================== */}
       <section style={{ maxWidth: "1180px", margin: "0 auto 88px", padding: "0 24px" }} id="capabilities">
+        <Reveal>
         <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "20px", marginBottom: "28px" }}>
           <span className="practice-explorer-eyebrow">Advisory &amp; Engineering</span>
           <h2 className="practice-explorer-title">Built secure from the first commit</h2>
@@ -662,6 +721,7 @@ export default function Home() {
             </p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* =====================================================================
@@ -794,6 +854,10 @@ export default function Home() {
                 <span style={{ color: "#6e7889", marginRight: "10px" }}>Phone</span>
                 <a href="tel:+918870605474" style={{ color: "#f5f7fa" }}>
                   +91 88706 05474
+                </a>
+                <span style={{ color: "#6e7889", margin: "0 8px" }}>·</span>
+                <a href="tel:+919220756569" style={{ color: "#f5f7fa" }}>
+                  +91 92207 56569
                 </a>
               </div>
               <div>
