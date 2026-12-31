@@ -101,7 +101,7 @@ export default function SiteFooter() {
               animate={{
                 y: "0%",
                 opacity: 1,
-                transition: { duration: 1.45, ease: [0.16, 1, 0.3, 1] },
+                transition: { duration: 1.15, ease: [0.16, 1, 0.3, 1] },
               }}
               exit={{
                 y: "100%",
