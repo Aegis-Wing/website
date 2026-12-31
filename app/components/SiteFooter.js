@@ -9,14 +9,43 @@ const YOUTUBE_URL = "https://www.youtube.com/channel/UC6T93LhqqaGBNddoffc1fjQ";
 
 export default function SiteFooter() {
   const [open, setOpen] = useState(false);
+  const [dismissedAtBottom, setDismissedAtBottom] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setDismissedAtBottom(true);
+      }
     };
+
+    const onScroll = () => {
+      const distanceFromBottom =
+        document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+
+      if (distanceFromBottom <= 28) {
+        if (!dismissedAtBottom) {
+          setOpen(true);
+        }
+      } else if (distanceFromBottom > 140) {
+        // Reset dismissal once user scrolls back up, and gently retract sheet
+        setDismissedAtBottom(false);
+        setOpen(false);
+      }
+    };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [dismissedAtBottom]);
+
+  const handleClose = () => {
+    setOpen(false);
+    setDismissedAtBottom(true);
+  };
 
   return (
     <>
@@ -31,7 +60,14 @@ export default function SiteFooter() {
           <button
             type="button"
             className="glass-footer-trigger"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              if (open) {
+                handleClose();
+              } else {
+                setDismissedAtBottom(false);
+                setOpen(true);
+              }
+            }}
             aria-expanded={open}
             aria-controls="aegis-connect-sheet"
           >
@@ -51,7 +87,7 @@ export default function SiteFooter() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.28 }}
-              onClick={() => setOpen(false)}
+              onClick={handleClose}
               aria-hidden="true"
             />
 
@@ -73,7 +109,7 @@ export default function SiteFooter() {
                   <button
                     type="button"
                     className="glass-footer-close"
-                    onClick={() => setOpen(false)}
+                    onClick={handleClose}
                     aria-label="Close connect panel"
                   >
                     Close ✕
