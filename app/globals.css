@@ -975,27 +975,6 @@ h1.hero-title span.accent-red {
 }
 
 /* ==========================================================================
-   REPORTS / CISA FEED IN DARK THEME
-   ========================================================================== */
-
-.cisa-dark-panel {
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-
-.cisa-item-dark {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.cisa-item-dark:last-child {
-  border-bottom: none;
-}
-
-/* ==========================================================================
    DARK CONTACT & INQUIRY SECTION (FEATURING contact@aegiswing.com)
    ========================================================================== */
 

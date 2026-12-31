@@ -136,13 +136,6 @@ export default function Home() {
   const [selectedPractice, setSelectedPractice] = useState(PRACTICE_DOMAINS[0]);
   const [standardsFilter, setStandardsFilter] = useState("ALL");
 
-  // Cached CISA KEV Watch
-  const [entries, setEntries] = useState([]);
-  const [reportState, setReportState] = useState("Loading advisories…");
-  const [refreshing, setRefreshing] = useState(false);
-  const [query, setQuery] = useState("");
-  const [reportRequest, setReportRequest] = useState(0);
-
   // Lean Executive Inquiry Form (Option A)
   const [quickForm, setQuickForm] = useState({
     name: "",
@@ -171,47 +164,6 @@ export default function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    let alive = true;
-    const loadReports = async () => {
-      setRefreshing(true);
-      setReportState("Loading CISA KEV advisories…");
-      try {
-        const res = await fetch("/api/v1/cisa-kev", { cache: "no-store" });
-        if (!res.ok) throw new Error("Feed unavailable");
-        const catalog = await res.json();
-        const latest = Array.isArray(catalog.vulnerabilities)
-          ? catalog.vulnerabilities.slice(0, 8)
-          : [];
-        if (alive && latest.length > 0) {
-          setEntries(latest);
-          const sourceLabel =
-            catalog.source === "live_cached"
-              ? "CISA KEV cached feed"
-              : "CISA KEV verified snapshot";
-          const updated = catalog.lastUpdated
-            ? new Date(catalog.lastUpdated).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })
-            : "current";
-          setReportState(`${sourceLabel} · Updated ${updated}`);
-        }
-      } catch {
-        if (alive) {
-          setReportState("Advisory refresh queued. Please try again shortly.");
-        }
-      } finally {
-        if (alive) setRefreshing(false);
-      }
-    };
-    loadReports();
-    return () => {
-      alive = false;
-    };
-  }, [reportRequest]);
 
   const handleInputChange = (field, value) => {
     setQuickForm((prev) => ({ ...prev, [field]: value }));
@@ -302,17 +254,6 @@ export default function Home() {
     if (standardsFilter === "CLOUD") return fw.category.includes("Infrastructure") || fw.category.includes("Governance");
     return true;
   }).slice(0, 8);
-
-  const filteredEntries = entries.filter((entry) => {
-    const q = query.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      (entry.cveID || "").toLowerCase().includes(q) ||
-      (entry.vendorProject || "").toLowerCase().includes(q) ||
-      (entry.product || "").toLowerCase().includes(q) ||
-      (entry.vulnerabilityName || "").toLowerCase().includes(q)
-    );
-  });
 
   return (
     <main className="page-shell">
@@ -725,95 +666,7 @@ export default function Home() {
       </section>
 
       {/* =====================================================================
-          7. SECOND TO LAST: KNOWN EXPLOITED VULNERABILITIES WATCH (CISA KEV)
-          ===================================================================== */}
-      <section style={{ maxWidth: "1180px", margin: "0 auto 88px", padding: "0 24px" }} id="reports">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-            gap: "20px",
-            flexWrap: "wrap",
-            borderBottom: "1px solid rgba(255,255,255,0.12)",
-            paddingBottom: "20px",
-            marginBottom: "24px",
-          }}
-        >
-          <div>
-            <span className="practice-explorer-eyebrow">Security Desk · CISA KEV Intel</span>
-            <h2 className="practice-explorer-title">Known Exploited Vulnerabilities Watch</h2>
-            <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#8f99aa" }}>{reportState}</p>
-          </div>
-
-          <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
-            <input
-              type="search"
-              placeholder="Filter CVE, vendor, or product…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="dark-input"
-              style={{ width: "260px", padding: "10px 14px", fontSize: "13px" }}
-              aria-label="Filter CISA KEV entries"
-            />
-            <button
-              type="button"
-              className="btn-3d-glass"
-              onClick={() => setReportRequest((n) => n + 1)}
-              disabled={refreshing}
-              style={{ padding: "10px 16px", fontSize: "13px" }}
-            >
-              {refreshing ? "Refreshing…" : "Refresh"}
-            </button>
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-            gap: "16px",
-          }}
-        >
-          {filteredEntries.map((entry) => (
-            <article
-              key={entry.cveID}
-              style={{
-                background: "#0a0c10",
-                border: "1px solid rgba(255,255,255,0.1)",
-                padding: "20px 22px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-                <a
-                  href={`https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${encodeURIComponent(entry.cveID)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: "13px", fontWeight: 700, color: "#60a5fa", letterSpacing: "0.02em" }}
-                >
-                  {entry.cveID}
-                </a>
-                <span style={{ fontSize: "11px", color: "#6e7889" }}>Added {entry.dateAdded}</span>
-              </div>
-              <div style={{ fontSize: "15px", fontWeight: 600, color: "#f5f7fa", lineHeight: 1.35 }}>
-                {entry.vulnerabilityName}
-              </div>
-              <div style={{ fontSize: "13px", color: "#9aa3b2", lineHeight: 1.55 }}>
-                {entry.shortDescription}
-              </div>
-              <div style={{ fontSize: "12px", color: "#6e7889", marginTop: "auto", paddingTop: "6px" }}>
-                {entry.vendorProject} · {entry.product}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* =====================================================================
-          8. FINAL SECTION BEFORE FOOTER: EXECUTIVE INQUIRY FORM (OPTION A)
+          7. FINAL SECTION BEFORE FOOTER: EXECUTIVE INQUIRY FORM (OPTION A)
           ===================================================================== */}
       <section style={{ maxWidth: "1180px", margin: "0 auto 96px", padding: "0 24px" }} id="contact">
         <div
