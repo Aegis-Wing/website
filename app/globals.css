@@ -4378,3 +4378,94 @@ button:hover .arrow-nudge-icon {
     padding: 22px 22px 40px !important;
   }
 }
+
+
+/* ==========================================================================
+   DARK SMOKED-GLASS BOTTOM OVERLAY DRAWER (OVERLAPS FINAL PAGE FROM BOTTOM)
+   ========================================================================== */
+
+.glass-footer-dock {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(3, 4, 6, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 16px max(24px, calc((100vw - 1180px) / 2));
+}
+
+.glass-footer-dock-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.glass-footer-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f5f7fa;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-footer-trigger:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.glass-footer-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  z-index: 290;
+}
+
+.glass-footer-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 3, 5, 0.62) 0%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.78);
+}
+
+.glass-footer-overlay-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 24px 36px;
+}
+
+.glass-footer-close {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.glass-footer-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
