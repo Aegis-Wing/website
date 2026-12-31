@@ -4184,11 +4184,11 @@ body {
   width: max-content;
   gap: 52px;
   will-change: transform;
-  animation: aegis-marquee-scroll 20s linear infinite;
+  animation: aegis-marquee-scroll 18s linear infinite !important;
 }
 
 .framework-marquee-wrap:hover .framework-marquee-track {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 .framework-marquee-item {

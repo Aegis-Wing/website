@@ -341,21 +341,16 @@ export default function Home() {
       </section>
 
       {/* =====================================================================
-          INFINITE HORIZONTAL ROTATING STANDARDS MARQUEE
+          INFINITE HORIZONTAL ROTATING STANDARDS MARQUEE (PAUSES ON HOVER)
           ===================================================================== */}
       <div className="framework-marquee-wrap" aria-label="Recognized security standards">
-        <motion.div
-          className="framework-marquee-track"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, ease: "linear", duration: 18 }}
-          style={{ animation: "none" }}
-        >
+        <div className="framework-marquee-track">
           {[...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS].map((item, idx) => (
             <span key={`${item}-${idx}`} className="framework-marquee-item">
               {item}
             </span>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* =====================================================================
