@@ -77,7 +77,7 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* Dark translucent smoked-glass overlay rising directly from the bottom over the final page */}
+      {/* Dark translucent smoked-glass overlay rising smoothly from the bottom over the final page */}
       <AnimatePresence>
         {open && (
           <>
@@ -86,7 +86,7 @@ export default function SiteFooter() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.28 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               onClick={handleClose}
               aria-hidden="true"
             />
@@ -96,12 +96,18 @@ export default function SiteFooter() {
               className="glass-footer-overlay"
               role="dialog"
               aria-label="Let's connect"
-              initial={{ y: "100%", opacity: 0.4 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "100%", opacity: 0.4 }}
-              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="glass-footer-overlay-inner">
+              <motion.div
+                className="glass-footer-overlay-inner"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: 0.58, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "28px" }}>
                   <h2 className="deloitte-footer-heading" style={{ margin: 0 }}>
                     Let&apos;s connect
@@ -226,7 +232,7 @@ export default function SiteFooter() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </motion.footer>
           </>
         )}

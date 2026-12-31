@@ -4436,15 +4436,18 @@ button:hover .arrow-nudge-icon {
   z-index: 300;
   max-height: 86vh;
   overflow-y: auto;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
   background: linear-gradient(
     180deg,
-    rgba(2, 3, 5, 0.62) 0%,
-    rgba(0, 0, 0, 0.78) 100%
+    rgba(3, 4, 7, 0.68) 0%,
+    rgba(0, 0, 0, 0.84) 100%
   );
-  backdrop-filter: blur(22px) saturate(120%);
-  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.78);
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.72);
 }
 
 .glass-footer-overlay-inner {
