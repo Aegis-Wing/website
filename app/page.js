@@ -18,11 +18,6 @@ const MARQUEE_FRAMEWORKS = [
   "OWASP API SECURITY",
   "OWASP MASVS",
   "NIST SP 800-115",
-  "NIST SSDF SP 800-218",
-  "CIS BENCHMARKS",
-  "CSA CLOUD CONTROLS MATRIX",
-  "CWE",
-  "CVSS",
 ];
 
 const PRACTICE_DOMAINS = [
@@ -350,7 +345,7 @@ export default function Home() {
           ===================================================================== */}
       <div className="framework-marquee-wrap" aria-label="Recognized security standards">
         <div className="framework-marquee-track">
-          {[...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS].map((item, idx) => (
+          {[...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS, ...MARQUEE_FRAMEWORKS].map((item, idx) => (
             <span key={`${item}-${idx}`} className="framework-marquee-item">
               {item}
             </span>

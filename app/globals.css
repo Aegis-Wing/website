@@ -4182,8 +4182,9 @@ body {
 .framework-marquee-track {
   display: flex;
   width: max-content;
-  gap: 44px;
-  animation: aegis-marquee-scroll 38s linear infinite;
+  gap: 52px;
+  will-change: transform;
+  animation: aegis-marquee-scroll 20s linear infinite;
 }
 
 .framework-marquee-wrap:hover .framework-marquee-track {
@@ -4191,15 +4192,15 @@ body {
 }
 
 .framework-marquee-item {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7c8799;
+  color: #cbd5e1;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 44px;
+  gap: 52px;
 }
 
 .framework-marquee-item::after {
