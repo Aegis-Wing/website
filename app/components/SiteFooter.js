@@ -1,12 +1,24 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/aegiswing/";
 const YOUTUBE_URL = "https://www.youtube.com/channel/UC6T93LhqqaGBNddoffc1fjQ";
 
 export default function SiteFooter() {
   return (
-    <footer className="deloitte-footer" id="footer">
-      <h2 className="deloitte-footer-heading">Let&apos;s connect</h2>
+    <div className="deloitte-footer-shell">
+      <motion.footer
+        className="deloitte-footer"
+        id="footer"
+        initial={{ opacity: 0, y: 72, scale: 0.985 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="deloitte-footer-handle" aria-hidden="true" />
+        <h2 className="deloitte-footer-heading">Let&apos;s connect</h2>
 
       <div className="deloitte-footer-grid">
         {/* Column 1: Executive Primary Actions */}
@@ -128,6 +140,7 @@ export default function SiteFooter() {
           </div>
         </div>
       </div>
-    </footer>
+      </motion.footer>
+    </div>
   );
 }
