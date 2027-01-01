@@ -1,21 +1,91 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 
 // 5 evenly spaced angles along the semi-circle rim (left -> apex -> right)
 const ARC_ANGLES = [-164, -127, -90, -53, -16];
 
+function ArcMagneticNode({ domain, isActive, style, onSelect }) {
+  const anchorRef = useRef(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springX = useSpring(rawX, { stiffness: 260, damping: 18, mass: 0.4 });
+  const springY = useSpring(rawY, { stiffness: 260, damping: 18, mass: 0.4 });
+
+  const handleMouseMove = (e) => {
+    const el = anchorRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    rawX.set(Math.max(-10, Math.min(10, dx * 0.28)));
+    rawY.set(Math.max(-8, Math.min(8, dy * 0.34)));
+  };
+
+  const handleMouseLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  return (
+    <button
+      ref={anchorRef}
+      type="button"
+      role="tab"
+      aria-selected={isActive}
+      className={`arc-node-anchor ${isActive ? "active" : ""}`}
+      style={style}
+      onClick={onSelect}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <motion.span
+        className={`arc-node-pill ${isActive ? "active" : ""}`}
+        style={{ x: springX, y: springY }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.96 }}
+        transition={{ type: "spring", stiffness: 360, damping: 24 }}
+      >
+        <span className="arc-node-num">{domain.num}</span>
+        <span className="arc-node-label">{domain.shortTitle}</span>
+        <span className="arc-node-dot" aria-hidden="true" />
+      </motion.span>
+    </button>
+  );
+}
+
 export default function PracticeArcSelector({ domains }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const selected = domains[activeIndex] || domains[0];
+  const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
 
-  // Percentage coordinates on the semi-circle dome perimeter (center at 50% X, 100% Y; radius 50% X, 100% Y)
+  const selected = domains[activeIndex] || domains[0];
+  // Angle relative to vertical apex (-90deg -> 0deg rotation)
+  const dialRotation = ARC_ANGLES[activeIndex] + 90;
+
+  const selectIndex = (nextIdx) => {
+    if (nextIdx === activeIndex) return;
+    setDirection(nextIdx > activeIndex ? 1 : -1);
+    setActiveIndex(nextIdx);
+  };
+
+  // Gentle auto-rotation along the semi-circle; pauses immediately when user hovers or focuses
+  useEffect(() => {
+    if (isPaused || domains.length <= 1) return;
+    const timer = setInterval(() => {
+      setDirection(1);
+      setActiveIndex((prev) => (prev + 1) % domains.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isPaused, domains.length]);
+
+  // Exact mathematical semi-circle perimeter (center at 50% X, 100% Y; radius 50% X, 100% Y)
   const getRimPosition = (deg) => {
     const rad = (deg * Math.PI) / 180;
-    const leftPct = 50 + Math.cos(rad) * 49.5;
-    const topPct = 100 + Math.sin(rad) * 98;
+    const leftPct = 50 + Math.cos(rad) * 50;
+    const topPct = 100 + Math.sin(rad) * 100;
     return {
       left: `${leftPct.toFixed(2)}%`,
       top: `${topPct.toFixed(2)}%`,
@@ -32,7 +102,7 @@ export default function PracticeArcSelector({ domains }) {
           </h2>
         </div>
         <p style={{ margin: 0, fontSize: "14px", color: "#8f99aa", maxWidth: "400px", lineHeight: 1.55 }}>
-          Select any discipline along the semi-circle to inspect its scope, standards, and deliverables directly inside.
+          Select any discipline along the rotary semi-circle to inspect its scope, standards, and deliverables directly inside.
         </p>
       </div>
 
@@ -45,7 +115,7 @@ export default function PracticeArcSelector({ domains }) {
             role="tab"
             aria-selected={idx === activeIndex}
             className={`arc-mobile-tab ${idx === activeIndex ? "active" : ""}`}
-            onClick={() => setActiveIndex(idx)}
+            onClick={() => selectIndex(idx)}
           >
             <span>{domain.num}</span>
             <span>{domain.shortTitle}</span>
@@ -53,39 +123,94 @@ export default function PracticeArcSelector({ domains }) {
         ))}
       </div>
 
-      {/* True Self-Contained Semi-Circle Dome with ALL Information Inside */}
-      <div className="arc-true-dome">
-        {/* 5 Interactive Options Along the Semi-Circle Rim */}
+      {/* True Self-Contained Semi-Circle Dome with Smooth Rotational Dial */}
+      <div
+        className="arc-true-dome"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={() => setIsPaused(false)}
+      >
+        {/* Centric Semi-Circle Radar Rings & Dead-Center Rotating Beam */}
+        <div className="arc-rotary-layer" aria-hidden="true">
+          <svg
+            className="arc-rotary-svg"
+            viewBox="0 0 940 470"
+            preserveAspectRatio="xMidYMax meet"
+          >
+            <defs>
+              <radialGradient id="arcPivotGlow" cx="50%" cy="100%" r="50%">
+                <stop offset="0%" stopColor="rgba(59, 130, 246, 0.3)" />
+                <stop offset="100%" stopColor="rgba(59, 130, 246, 0)" />
+              </radialGradient>
+            </defs>
+
+            {/* Concentric Semi-Circle Radar Rings Centered Exactly at (470, 470) */}
+            <circle cx="470" cy="470" r="468" fill="none" stroke="rgba(59, 130, 246, 0.22)" strokeWidth="1" />
+            <circle cx="470" cy="470" r="392" fill="none" stroke="rgba(255, 255, 255, 0.05)" strokeWidth="1" strokeDasharray="3 7" />
+            <circle cx="470" cy="470" r="306" fill="none" stroke="rgba(255, 255, 255, 0.04)" strokeWidth="1" />
+            <circle cx="470" cy="470" r="210" fill="none" stroke="rgba(255, 255, 255, 0.035)" strokeWidth="1" strokeDasharray="2 8" />
+
+            {/* Exact Bottom-Center Pivot Glow & Anchor Dot */}
+            <circle cx="470" cy="470" r="84" fill="url(#arcPivotGlow)" />
+            <circle cx="470" cy="470" r="4" fill="rgba(147, 197, 253, 0.7)" />
+
+            {/* 5 Radial Tick Marks Aligned to the 5 Options */}
+            {ARC_ANGLES.map((deg) => {
+              const rad = (deg * Math.PI) / 180;
+              const x1 = (470 + Math.cos(rad) * 448).toFixed(1);
+              const y1 = (470 + Math.sin(rad) * 448).toFixed(1);
+              const x2 = (470 + Math.cos(rad) * 468).toFixed(1);
+              const y2 = (470 + Math.sin(rad) * 468).toFixed(1);
+              return (
+                <line
+                  key={deg}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  stroke="rgba(147, 197, 253, 0.38)"
+                  strokeWidth="1.5"
+                />
+              );
+            })}
+          </svg>
+
+          {/* True Zero-Size Pivot Anchored at Exact Bottom-Center (50%, 100%) */}
+          <motion.div
+            className="arc-rotary-pivot"
+            animate={{ rotate: dialRotation }}
+            transition={{ type: "spring", stiffness: 64, damping: 18, mass: 0.9 }}
+          >
+            <div className="arc-radar-wedge" />
+            <div className="arc-radar-needle" />
+            <div className="arc-radar-tip" />
+          </motion.div>
+        </div>
+
+        {/* 5 Attractive Magnetic Options Along the Semi-Circle Rim */}
         <div className="arc-rim-nodes" role="tablist" aria-label="Security testing disciplines">
-          {domains.map((domain, idx) => {
-            const pos = getRimPosition(ARC_ANGLES[idx]);
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={domain.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`arc-node-btn ${isActive ? "active" : ""}`}
-                style={pos}
-                onClick={() => setActiveIndex(idx)}
-              >
-                <span className="arc-node-num">{domain.num}</span>
-                <span className="arc-node-label">{domain.shortTitle}</span>
-              </button>
-            );
-          })}
+          {domains.map((domain, idx) => (
+            <ArcMagneticNode
+              key={domain.id}
+              domain={domain}
+              isActive={idx === activeIndex}
+              style={getRimPosition(ARC_ANGLES[idx])}
+              onSelect={() => selectIndex(idx)}
+            />
+          ))}
         </div>
 
         {/* All Discipline Details Strictly Contained Inside the Semi-Circle */}
         <div className="arc-dome-interior" role="tabpanel">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={selected.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              custom={direction}
+              initial={{ opacity: 0, x: direction * 30, rotate: direction * 1.4 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              exit={{ opacity: 0, x: direction * -30, rotate: direction * -1.4 }}
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               className="arc-dome-stage"
             >
               <div className="arc-dome-head">
